@@ -1,0 +1,42 @@
+# CRAION v1.0 baseline configuration.
+# All relative paths are resolved against the project root (the directory
+# containing this config/ folder) unless given as absolute paths.
+
+research:
+  # Dedicated, disposable research directory. CRAION refuses to write or
+  # monitor anywhere else. It must not be the project root, a home directory
+  # or a filesystem root.
+  directory: data/research
+  canary_subdir: canaries      # monitored canary files live here
+  scratch_subdir: scratch      # destination for harmless move/copy test ops
+
+canary:
+  seed: 42
+  formats: [pdf, docx, xlsx, txt]
+  quantity_per_format: 5
+  target_size_bytes: 32768     # approximate target; actual size is recorded
+  size_tolerance: 0.15         # accepted relative deviation from target
+  categories: [report, contract, spreadsheet, memo, inventory]
+  registry_file: registry.json # stored inside the research directory
+
+monitoring:
+  recursive: true
+  hash_on_event: true          # compute SHA-256 when an event is observed
+  ignore_event_types: [opened, closed_no_write]
+  status_interval_s: 0         # 0 = no periodic status line
+
+logging:
+  directory: results/logs
+  events_file: events.jsonl
+  errors_file: errors.log
+  terminal_alerts: true
+  level: INFO
+
+experiments:
+  output_directory: results/baseline
+  repetitions: 5               # independent runs per experimental condition
+  detection_deadline_s: 5.0    # alerts later than this count as missed
+  inter_op_delay_s: 0.05       # pause between consecutive test operations
+  settle_time_s: 3.0           # wait after last op before stopping monitor
+  startup_timeout_s: 20.0
+  resource_sample_interval_s: 0.1

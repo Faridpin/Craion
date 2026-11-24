@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+
+# Research working data (generated canaries, raw monitor logs) - regenerable
+data/*
+!data/.gitkeep
+results/**/raw/
+*.tmp
+
+# Local / private
+.env
+*.local.yaml
+.vscode/
+.idea/
+results/logs/
