@@ -1,0 +1,126 @@
+{
+  "experiment": "G",
+  "description": "Resource consumption (idle and sustained load)",
+  "repetitions": 5,
+  "conditions": [
+    {
+      "name": "idle_10",
+      "variable": "n_canaries",
+      "value": 10,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 10,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 10.0
+    },
+    {
+      "name": "idle_1000",
+      "variable": "n_canaries",
+      "value": 1000,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 1000,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 10.0
+    },
+    {
+      "name": "idle_5000",
+      "variable": "n_canaries",
+      "value": 5000,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 5000,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 10.0
+    },
+    {
+      "name": "load_4KB_20ops_s",
+      "variable": "load",
+      "value": "200 appends @20/s, 4KB",
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 200,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 2.0
+    },
+    {
+      "name": "load_1MB_10ops_s",
+      "variable": "load",
+      "value": "50 appends @10/s, 1MB",
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 50,
+        "target_size_bytes": 1048576,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.1,
+      "idle_before_s": 2.0
+    }
+  ],
+  "observer": "auto",
+  "detection_deadline_s": 5.0,
+  "settle_time_s": 3.0,
+  "base_seed": 42,
+  "started_at_unix": 1795539991.2351027,
+  "duration_s": 362.2320113182068,
+  "system": {
+    "collected_at": "2026-11-24T17:12:33.478426+00:00",
+    "craion_version": "1.0.0",
+    "python": "3.13.18",
+    "implementation": "CPython",
+    "os": "Linux",
+    "os_release": "6.18.44-fc-v819",
+    "platform": "Linux-6.18.44-fc-v819-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_logical": 2,
+    "cpu_physical": 2,
+    "cpu_freq_mhz": 2100.0,
+    "ram_total_gb": 7.84,
+    "filesystem_note": "see docs/methodology.md; filesystem type not auto-detected",
+    "packages": {
+      "watchdog": "6.0.0",
+      "reportlab": "5.0.1",
+      "python-docx": "1.2.0",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.5",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "PyYAML": "6.0.3",
+      "pytest": "9.1.1"
+    },
+    "pid": 222
+  }
+}

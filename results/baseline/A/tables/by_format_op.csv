@@ -1,0 +1,33 @@
+file_format,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+docx,append,15,1,1.0,1.0,,2.0,2.0,1.0,0.775367,1.209587799999999,closed_write; modified
+docx,delete,15,1,1.0,1.0,,1.0,1.0,1.0,0.08042600000000001,0.1719413,deleted
+docx,delete_recreate,15,1,1.0,1.0,,4.0,4.0,1.0,-0.26245799999999997,-0.009937400000000008,closed_write; deleted; modified; replaced
+docx,move,15,1,1.0,1.0,,1.0,1.0,1.0,0.832426,3.068737099999999,moved
+docx,overwrite_prefix,15,1,1.0,1.0,,2.0,2.0,1.0,0.7413460000000001,0.881357,closed_write; modified
+docx,rename,15,1,1.0,1.0,,1.0,1.0,1.0,0.8769669999999999,1.1226922,renamed
+docx,replace_atomic,15,1,1.0,1.0,,1.0,1.0,1.0,0.133758,0.41978469999999996,replaced
+docx,truncate,15,1,1.0,1.0,,2.0,2.0,1.0,0.557292,0.6506806999999999,closed_write; modified
+pdf,append,15,1,1.0,1.0,,2.0,2.0,1.0,0.861737,1.0392842,closed_write; modified
+pdf,delete,15,1,1.0,1.0,,1.0,1.0,1.0,0.083819,0.227124,deleted
+pdf,delete_recreate,15,1,1.0,1.0,,4.0,4.0,1.0,-0.292893,-0.11075480000000004,closed_write; deleted; modified; replaced
+pdf,move,15,1,1.0,1.0,,1.0,1.0,1.0,0.8562519999999999,1.1850293999999995,moved
+pdf,overwrite_prefix,15,1,1.0,1.0,,2.0,2.0,1.0,0.72672,0.8533824999999999,closed_write; modified
+pdf,rename,15,1,1.0,1.0,,1.0,1.0,1.0,0.85861,1.8894483999999974,renamed
+pdf,replace_atomic,15,1,1.0,1.0,,1.0,1.0,1.0,0.172645,0.42850859999999996,replaced
+pdf,truncate,15,1,1.0,1.0,,2.0,2.0,1.0,0.6175799999999999,1.6285345999999992,closed_write; modified
+txt,append,15,1,1.0,1.0,,2.0,2.0,1.0,0.81724,1.6137982999999978,closed_write; modified
+txt,delete,15,1,1.0,1.0,,1.0,1.0,1.0,0.050396,0.1333507,deleted
+txt,delete_recreate,15,1,1.0,1.0,,4.0,4.0,1.0,-0.164307,0.33185109999999984,closed_write; deleted; modified; replaced
+txt,move,15,1,1.0,1.0,,1.0,1.0,1.0,0.8433149999999999,1.8776126999999971,moved
+txt,overwrite_prefix,15,1,1.0,1.0,,2.0,2.0,1.0,0.7934129999999999,0.8781308,closed_write; modified
+txt,rename,15,1,1.0,1.0,,1.0,1.0,1.0,0.8154809999999999,0.9322226,renamed
+txt,replace_atomic,15,1,1.0,1.0,,1.0,1.0,1.0,0.29009199999999996,1.157815699999998,replaced
+txt,truncate,15,1,1.0,1.0,,2.0,2.0,1.0,0.5874330000000001,1.1986378999999998,closed_write; modified
+xlsx,append,15,1,1.0,1.0,,2.0,2.0,1.0,0.8323109999999999,1.0548728,closed_write; modified
+xlsx,delete,15,1,1.0,1.0,,1.0,1.0,1.0,0.084822,1.0140647999999972,deleted
+xlsx,delete_recreate,15,1,1.0,1.0,,4.0,4.0,1.0,-0.239755,-0.08022980000000009,closed_write; deleted; modified; replaced
+xlsx,move,15,1,1.0,1.0,,1.0,1.0,1.0,0.9010020000000001,2.153330899999997,moved
+xlsx,overwrite_prefix,15,1,1.0,1.0,,2.0,2.0,1.0,0.8400690000000001,1.0261211,closed_write; modified
+xlsx,rename,15,1,1.0,1.0,,1.0,1.0,1.0,0.854392,1.0122807999999999,renamed
+xlsx,replace_atomic,15,1,1.0,1.0,,1.0,1.0,1.0,0.311318,0.5423121999999997,replaced
+xlsx,truncate,15,1,1.0,1.0,,2.0,2.0,1.0,0.592121,0.6871213999999999,closed_write; modified

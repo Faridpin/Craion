@@ -1,0 +1,109 @@
+{
+  "experiment": "C",
+  "description": "File quantity comparison (10-5000 TXT canaries of 4 KB)",
+  "repetitions": 5,
+  "conditions": [
+    {
+      "name": "qty_10",
+      "variable": "n_canaries",
+      "value": 10,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 10,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 3.0
+    },
+    {
+      "name": "qty_100",
+      "variable": "n_canaries",
+      "value": 100,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 100,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 3.0
+    },
+    {
+      "name": "qty_1000",
+      "variable": "n_canaries",
+      "value": 1000,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 1000,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 3.0
+    },
+    {
+      "name": "qty_5000",
+      "variable": "n_canaries",
+      "value": 5000,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 5000,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 3.0
+    }
+  ],
+  "observer": "auto",
+  "detection_deadline_s": 5.0,
+  "settle_time_s": 3.0,
+  "base_seed": 42,
+  "started_at_unix": 1795539209.1073077,
+  "duration_s": 162.23449206352234,
+  "system": {
+    "collected_at": "2026-11-24T16:56:11.352252+00:00",
+    "craion_version": "1.0.0",
+    "python": "3.13.18",
+    "implementation": "CPython",
+    "os": "Linux",
+    "os_release": "6.18.44-fc-v819",
+    "platform": "Linux-6.18.44-fc-v819-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_logical": 2,
+    "cpu_physical": 2,
+    "cpu_freq_mhz": 2100.0,
+    "ram_total_gb": 7.84,
+    "filesystem_note": "see docs/methodology.md; filesystem type not auto-detected",
+    "packages": {
+      "watchdog": "6.0.0",
+      "reportlab": "5.0.1",
+      "python-docx": "1.2.0",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.5",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "PyYAML": "6.0.3",
+      "pytest": "9.1.1"
+    },
+    "pid": 222
+  }
+}

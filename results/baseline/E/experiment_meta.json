@@ -1,0 +1,61 @@
+{
+  "experiment": "E",
+  "description": "False-positive analysis (mixed benign and test operations, all formats)",
+  "repetitions": 5,
+  "conditions": [
+    {
+      "name": "mixed_benign_and_test",
+      "variable": "workload",
+      "value": "mixed",
+      "generation": {
+        "formats": [
+          "pdf",
+          "docx",
+          "xlsx",
+          "txt"
+        ],
+        "quantity_per_format": 20,
+        "target_size_bytes": 65536,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 0.0
+    }
+  ],
+  "observer": "auto",
+  "detection_deadline_s": 5.0,
+  "settle_time_s": 3.0,
+  "base_seed": 42,
+  "started_at_unix": 1795539762.588928,
+  "duration_s": 113.71422123908997,
+  "system": {
+    "collected_at": "2026-11-24T17:04:36.312958+00:00",
+    "craion_version": "1.0.0",
+    "python": "3.13.18",
+    "implementation": "CPython",
+    "os": "Linux",
+    "os_release": "6.18.44-fc-v819",
+    "platform": "Linux-6.18.44-fc-v819-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_logical": 2,
+    "cpu_physical": 2,
+    "cpu_freq_mhz": 2100.0,
+    "ram_total_gb": 7.84,
+    "filesystem_note": "see docs/methodology.md; filesystem type not auto-detected",
+    "packages": {
+      "watchdog": "6.0.0",
+      "reportlab": "5.0.1",
+      "python-docx": "1.2.0",
+      "openpyxl": "3.1.5",
+      "pandas": "3.0.5",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "PyYAML": "6.0.3",
+      "pytest": "9.1.1"
+    },
+    "pid": 222
+  }
+}

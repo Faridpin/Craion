@@ -1,0 +1,60 @@
+file_format,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+docx,append,5,1,1.0,1.0,,2.0,2.0,1.0,0.7512989999999999,0.9532976,closed_write; modified
+docx,attr_toggle,10,0,1.0,,1.0,1.0,1.0,,,,modified
+docx,copy_out,10,0,0.0,,0.0,0.0,0.0,,,,
+docx,delete,5,1,1.0,1.0,,1.0,1.0,1.0,0.046778,0.18654899999999996,deleted
+docx,delete_recreate,5,1,1.0,1.0,,4.0,4.0,1.0,-0.186538,-0.10005040000000001,closed_write; deleted; modified; replaced
+docx,move,5,1,1.0,1.0,,1.0,1.0,1.0,0.9187219999999999,0.9590882000000001,moved
+docx,open_rw_no_write,10,0,1.0,,1.0,1.0,1.0,,,,closed_write
+docx,overwrite_prefix,5,1,1.0,1.0,,2.0,2.0,1.0,0.835542,0.8582362000000001,closed_write; modified
+docx,read_full,10,0,0.0,,0.0,0.0,0.0,,,,
+docx,rename,5,1,1.0,1.0,,1.0,1.0,1.0,0.916418,1.0483459999999998,renamed
+docx,replace_atomic,5,1,1.0,1.0,,1.0,1.0,1.0,-0.11809299999999999,0.08304119999999995,replaced
+docx,stat_only,10,0,0.0,,0.0,0.0,0.0,,,,
+docx,touch_mtime,10,0,1.0,,1.0,1.0,1.0,,,,modified
+docx,truncate,5,1,1.0,1.0,,2.0,2.0,1.0,0.6251129999999999,0.6465822,closed_write; modified
+pdf,append,5,1,1.0,1.0,,2.0,2.0,1.0,0.8157369999999999,0.9676219999999999,closed_write; modified
+pdf,attr_toggle,10,0,1.0,,1.0,1.0,1.0,,,,modified
+pdf,copy_out,10,0,0.0,,0.0,0.0,0.0,,,,
+pdf,delete,5,1,1.0,1.0,,1.0,1.0,1.0,0.054072,0.104502,deleted
+pdf,delete_recreate,5,1,1.0,1.0,,4.0,4.0,1.0,-0.236387,-0.08688200000000001,closed_write; deleted; modified; replaced
+pdf,move,5,1,1.0,1.0,,1.0,1.0,1.0,0.865809,1.0215726,moved
+pdf,open_rw_no_write,10,0,1.0,,1.0,1.0,1.0,,,,closed_write
+pdf,overwrite_prefix,5,1,1.0,1.0,,2.0,2.0,1.0,0.8246049999999999,3.1378597999999993,closed_write; modified
+pdf,read_full,10,0,0.0,,0.0,0.0,0.0,,,,
+pdf,rename,5,1,1.0,1.0,,1.0,1.0,1.0,0.960843,0.9925976,renamed
+pdf,replace_atomic,5,1,1.0,1.0,,1.0,1.0,1.0,0.18903999999999999,0.38418199999999997,replaced
+pdf,stat_only,10,0,0.0,,0.0,0.0,0.0,,,,
+pdf,touch_mtime,10,0,1.0,,1.0,1.0,1.0,,,,modified
+pdf,truncate,5,1,1.0,1.0,,2.0,2.0,1.0,0.636364,1.7122967999999998,closed_write; modified
+txt,append,5,1,1.0,1.0,,2.0,2.0,1.0,0.865586,1.1340644,closed_write; modified
+txt,attr_toggle,10,0,1.0,,1.0,1.0,1.0,,,,modified
+txt,copy_out,10,0,0.0,,0.0,0.0,0.0,,,,
+txt,decoy_create,20,0,0.0,,0.0,0.0,0.0,,,,
+txt,decoy_delete,20,0,0.0,,0.0,0.0,0.0,,,,
+txt,decoy_modify,20,0,0.0,,0.0,0.0,0.0,,,,
+txt,delete,5,1,1.0,1.0,,1.0,1.0,1.0,0.135379,0.1582586,deleted
+txt,delete_recreate,5,1,1.0,1.0,,4.0,4.0,1.0,-0.356457,-0.012159000000000034,closed_write; deleted; modified; replaced
+txt,move,5,1,1.0,1.0,,1.0,1.0,1.0,0.8564090000000001,0.9781819999999999,moved
+txt,open_rw_no_write,10,0,1.0,,1.0,1.0,1.0,,,,closed_write
+txt,overwrite_prefix,5,1,1.0,1.0,,2.0,2.0,1.0,0.7792199999999999,1.0859806,closed_write; modified
+txt,read_full,10,0,0.0,,0.0,0.0,0.0,,,,
+txt,rename,5,1,1.0,1.0,,1.0,1.0,1.0,0.900233,1.1129766,renamed
+txt,replace_atomic,5,1,1.0,1.0,,1.0,1.0,1.0,0.16297699999999998,0.5169148,replaced
+txt,stat_only,10,0,0.0,,0.0,0.0,0.0,,,,
+txt,touch_mtime,10,0,1.0,,1.0,1.0,1.0,,,,modified
+txt,truncate,5,1,1.0,1.0,,2.0,2.0,1.0,0.539251,0.7081787999999999,closed_write; modified
+xlsx,append,5,1,1.0,1.0,,2.0,2.0,1.0,0.811554,0.8761715999999999,closed_write; modified
+xlsx,attr_toggle,10,0,1.0,,1.0,1.0,1.0,,,,modified
+xlsx,copy_out,10,0,0.0,,0.0,0.0,0.0,,,,
+xlsx,delete,5,1,1.0,1.0,,1.0,1.0,1.0,0.067558,0.2179018,deleted
+xlsx,delete_recreate,5,1,1.0,1.0,,4.0,4.0,1.0,-0.25622,-0.1871274,closed_write; deleted; modified; replaced
+xlsx,move,5,1,1.0,1.0,,1.0,1.0,1.0,0.840629,1.1424206,moved
+xlsx,open_rw_no_write,10,0,1.0,,1.0,1.0,1.0,,,,closed_write
+xlsx,overwrite_prefix,5,1,1.0,1.0,,2.0,2.0,1.0,0.910762,5.170160199999999,closed_write; modified
+xlsx,read_full,10,0,0.0,,0.0,0.0,0.0,,,,
+xlsx,rename,5,1,1.0,1.0,,1.0,1.0,1.0,0.9353049999999999,0.9842662,renamed
+xlsx,replace_atomic,5,1,1.0,1.0,,1.0,1.0,1.0,0.28597300000000003,0.4156554,replaced
+xlsx,stat_only,10,0,0.0,,0.0,0.0,0.0,,,,
+xlsx,touch_mtime,10,0,1.0,,1.0,1.0,1.0,,,,modified
+xlsx,truncate,5,1,1.0,1.0,,2.0,2.0,1.0,0.6296,2.886543,closed_write; modified
