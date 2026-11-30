@@ -127,10 +127,14 @@ def test_v2_follows_renamed_canary(v2):
     os.rename(p, new)
     assert _wait_for(lambda: any(e["canary_id"] == rec.canary_id and e["event_type"] == "renamed" for e in _ev(cfg)))
     time.sleep(0.7)  # let the rename incident close
+    t_follow = time.time_ns()
     with open(new, "ab") as fh:
         fh.write(b"follow-up")
-    assert _wait_for(lambda: any(e["canary_id"] == rec.canary_id and e["event_type"] in ("modified", "closed_write")
-                                 and e["alert"] for e in _ev(cfg)))
+    # The follow-up change must raise an alert for this canary. On Windows the periodic sweep (0.5 s here)
+    # can detect it before the delayed filesystem event arrives, so an "integrity" alert also counts.
+    assert _wait_for(lambda: any(e["canary_id"] == rec.canary_id and e["alert"] and e["ts_ns"] > t_follow
+                                 and e["event_type"] in ("modified", "closed_write", "integrity")
+                                 for e in _ev(cfg)))
 
 
 @pytest.mark.integration

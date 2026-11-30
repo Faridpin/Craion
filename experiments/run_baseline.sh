@@ -12,6 +12,6 @@ fi
 PY=.venv/bin/python
 $PY -m pytest -q
 $PY -m craion.cli sysinfo > results/baseline/sysinfo.json
-$PY -m craion.cli experiment all --reps "$REPS"
+$PY -m craion.cli experiment all --engine v1 --reps "$REPS"
 $PY -m craion.cli report
 echo "Done. See reports/baseline_report.md"

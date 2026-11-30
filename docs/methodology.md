@@ -127,3 +127,53 @@ Sizes are *targets*; generated files are within ±15 % except DOCX below
   step during a run would bias latencies. Runs are short (seconds), which
   limits the exposure.
 * **Labelling.** See §4; a different benign/malicious definition changes FPR.
+
+## 8. Comparative evaluation of v1.0 and v2.0
+
+**Separation of development and evaluation data.** v2.0 was developed and
+checked against the baseline experiments A–G (base seed 42; development
+results in `results/improved/dev/`). The final comparison uses a separate
+suite, V1–V7, that was defined after v2.0 was implemented and was never used
+to tune it. It runs with a new base seed (7919) and differs from A–G in file
+sizes (8 KB–32 MB), content categories, operation sequences, burst sizes,
+canary counts and one new benign operation (`save_identical`: an atomic save of
+byte-identical content). Both engines run the same plans with the same seeds
+and the same configuration. The v2-only settings are listed in
+`experiment_meta.json`.
+
+| exp | scenario | why it is included |
+|---|---|---|
+| V1 | all 8 positive operations, 4 formats, 128 KB, `contract` content | recall, latency and duplicates on unseen data |
+| V2 | benign-heavy workload, incl. `save_identical`, 4 formats, 32 KB | false positives (I2) |
+| V3 | rename/move, then modify/delete the same canary, 1.5 s apart | canary tracking (I1) |
+| V4 | bursts of 250 and 1000 appends; 200 back-to-back renames | burst latency (I4) and event loss and recovery (I7) |
+| V5 | 4 MB and 32 MB canaries | hashing cost (I4) |
+| V6 | changes made while the monitor is stopped | startup integrity check (I7) |
+| V7 | 2000 idle canaries; 30 operations/s | resource cost of v2 (threads, sweep) |
+
+**Settings that differ by scenario, and why.**
+- **V3 gap of 1.5 s.** The operations in V3 are 1.5 s apart. That gap is longer
+  than the largest event-delivery delay measured on Windows (about 1.5 s) and
+  longer than v2's correlation window (1.0 s). So each step is attributed to
+  its own operation on both platforms, and v2 must raise a *separate* alert for
+  the follow-up step. This is the stricter test of I1. It gives v1 no
+  advantage or disadvantage, because v1 never observes the follow-up step.
+- **V4 sweep interval of 5 s.** In V4, v2's sweep runs every 5 s (default 30 s)
+  and the monitor keeps running 12 s longer, so a sweep can run before the run
+  ends. Recoveries by the sweep usually arrive after the 5 s detection deadline.
+  They are therefore reported separately as *eventually alerted*, not as
+  timely detections.
+
+**Metrics added in v2.0 (I6).** Next to the per-trial metrics of §5:
+- **covered:** within [operation start, operation end + 5 s] the canary has an
+  alert, or an event belonging to an incident that raised an alert.
+- **expected type observed:** an event of the expected type was recorded in
+  that interval.
+- **eventually alerted:** any alert for the canary after the operation
+  started, until the monitor stopped.
+- **sequence level:** all operations on one canary in one run form one unit.
+  It counts as detected if any alert falls in [first start, last end + 5 s].
+
+These metrics do not split time into per-operation windows, so they stay valid
+when operations on one canary are closer together than the event-delivery
+delay (see baseline §3.2).

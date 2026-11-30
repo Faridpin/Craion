@@ -176,6 +176,15 @@ def _cmd_compare(cfg, a) -> int:
     return 0
 
 
+def _cmd_compare_engines(cfg, a) -> int:
+    from craion.reporting.v2_report import build_v2_report
+
+    notes = Path(a.notes).read_text(encoding="utf-8") if a.notes else ""
+    path = build_v2_report(Path(a.results).resolve(), Path(a.out).resolve(), notes)
+    print(f"v1 vs v2 report written to {path}")
+    return 0
+
+
 def _cmd_sysinfo(cfg, a) -> int:
     from craion.evaluation.sysinfo import collect
 
@@ -246,6 +255,12 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--out", required=True)
     c.add_argument("--notes", help="Markdown file appended to the comparison")
     c.set_defaults(func=_cmd_compare)
+
+    ce = sub.add_parser("compare-engines", help="v1 vs v2 report from results/final/<platform>/{v1,v2}")
+    ce.add_argument("--results", default="results/final")
+    ce.add_argument("--out", default="reports/v2_comparison.md")
+    ce.add_argument("--notes", help="Markdown file appended to the report")
+    ce.set_defaults(func=_cmd_compare_engines)
 
     sub.add_parser("sysinfo", help="print software/hardware information").set_defaults(func=_cmd_sysinfo)
     return p

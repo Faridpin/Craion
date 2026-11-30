@@ -16,6 +16,6 @@ New-Item -ItemType Directory -Force -Path $out | Out-Null
 
 & $py -m pytest -q
 & $py -m craion.cli sysinfo | Out-File -Encoding utf8 "$out\sysinfo.json"
-& $py -m craion.cli experiment all --reps $Reps --out $out
+& $py -m craion.cli experiment all --engine v1 --reps $Reps --out $out
 & $py -m craion.cli report --results $out --out "reports\windows\baseline_report_windows.md"
 Write-Host "Done. See reports\windows\baseline_report_windows.md"

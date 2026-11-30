@@ -8,7 +8,7 @@ import time
 
 from craion.evaluation.resources import ResourceSampler
 
-CHILD = "import time; x = bytearray(40 * 1024 * 1024); time.sleep(3)"
+CHILD = "import time; x = b'x' * (40 * 1024 * 1024); time.sleep(3)"  # written bytes: resident on every OS
 PARENT = f"import subprocess, sys; subprocess.run([sys.executable, '-c', {CHILD!r}])"
 
 
