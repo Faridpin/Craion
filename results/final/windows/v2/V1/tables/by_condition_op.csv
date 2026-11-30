@@ -1,0 +1,9 @@
+condition,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+ops_128KB_contract,append,40,1,1.0,1.0,,1.0,1.0,1.0,559.4601500000001,2852.885949999999,modified
+ops_128KB_contract,delete,40,1,1.0,1.0,,1.0,1.0,1.0,583.6139,1542.6898899999976,deleted
+ops_128KB_contract,delete_recreate,40,1,1.0,1.0,,1.0,3.0,1.0,505.07540000000006,1085.713795,deleted; modified; replaced
+ops_128KB_contract,move,40,1,1.0,1.0,,1.0,3.0,1.0,606.35015,1991.8682749999973,attrib; deleted; moved
+ops_128KB_contract,overwrite_prefix,40,1,1.0,1.0,,1.0,1.0,1.0,648.4946,1234.4035599999966,modified
+ops_128KB_contract,rename,40,1,1.0,1.0,,1.0,2.0,1.0,505.11845,1223.500165,attrib; renamed
+ops_128KB_contract,replace_atomic,40,1,1.0,1.0,,1.0,2.0,1.0,515.2155499999999,2553.536,deleted; replaced
+ops_128KB_contract,truncate,40,1,1.0,1.0,,1.0,1.15,1.0,692.5534,2982.942149999999,attrib; integrity; modified

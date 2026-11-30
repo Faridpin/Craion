@@ -1,0 +1,5 @@
+condition,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+offline_tamper,append,25,1,0.96,0.96,,1.0,1.0,0.0,1855.18075,2084.644165,integrity
+offline_tamper,delete,25,1,0.8,0.8,,1.0,1.0,0.0,1987.4943,2148.2257,missing
+offline_tamper,read_full,25,0,0.0,,0.0,0.0,0.0,,,,
+offline_tamper,rename,25,1,0.8,0.8,,1.0,1.0,0.0,1927.74365,2080.4250700000002,missing

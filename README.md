@@ -12,7 +12,16 @@ resource cost of canary-based ransomware detection.
 > those conditions only. Nothing here demonstrates pre-encryption detection
 > in the real world.
 
-**Current version: v1.0.1, the baseline, measured on Linux and Windows.** It is a deliberately simple detector:
+**Current version: v2.0 (improved), with the v1.0 baseline preserved.** Both
+detection engines ship in the same code base: `--engine v1` runs the original
+baseline unchanged, `--engine v2` (default) the improved engine. v2.0's changes
+were chosen from measured baseline weaknesses (see `docs/v2_changes.md`) and
+evaluated against v1.0 on a separate, previously unused test suite.
+
+* v1 vs v2 comparison: [`reports/v2_comparison.md`](reports/v2_comparison.md)
+* What changed in v2.0 and why: [`docs/v2_changes.md`](docs/v2_changes.md)
+
+**About the v1.0 baseline.** It is a deliberately simple detector:
 *any unexpected change to a registered canary raises an alert*. Its measured
 weaknesses are the input for a future v2.0, which will only be built after
 the baseline findings have been reviewed.
@@ -73,7 +82,22 @@ craion experiment A B --reps 5   # safe synthetic experiments (A–G or 'all')
 craion analyze             # metrics -> results/baseline/summary.json
 craion report              # figures + reports/baseline_report.md
 craion sysinfo             # software/hardware info recorded with results
+craion monitor --engine v1 # run the original baseline engine instead of v2
+craion experiment final --engine v2 --seed 7919   # final suite V1-V7
+craion compare-engines     # v1 vs v2 report from results/final/
 ```
+
+### Dashboard (v2.0)
+
+```bash
+pip install streamlit      # included in requirements.txt
+streamlit run dashboard/app.py
+```
+
+It shows the monitoring status, registered canaries, an on-demand integrity
+check, alerts and incidents, the event timeline, detection statistics,
+resource use, experiment results, the v1 vs v2 comparison, and CSV/JSON/report
+export. It displays only real CRAION data: when data is missing, it says so.
 
 If you did not run `pip install -e .`, use `python -m craion.cli ...` with
 `PYTHONPATH=src`.
@@ -87,7 +111,17 @@ MODIFIED - unexpected 'modified' on registered canary; content hash differs from
 process=unavailable user=unavailable
 ```
 
-## Reproducing the baseline
+## Reproducing the results
+
+Final v1 vs v2 comparison:
+
+```bash
+experiments/run_final.sh 5 linux                                        # Linux / macOS
+powershell -ExecutionPolicy Bypass -File experiments\run_final.ps1 -Reps 5   # Windows
+craion compare-engines
+```
+
+### Baseline only
 
 ```bash
 experiments/run_baseline.sh 5                                     # Linux / macOS
@@ -112,7 +146,12 @@ docs/          methodology, architecture, findings
 data/          disposable research directory (git-ignored)
 ```
 
-## Known limitations (v1.0)
+## Known limitations
+
+v2.0 limitations are listed in `docs/v2_changes.md` and in the v2 comparison
+report. The v1.0 baseline limitations follow.
+
+### v1.0
 
 See section 3 of the baseline report. In short: synthetic workload only;
 on Windows (measured in a VM) events arrive with about 0.6 s delay and some

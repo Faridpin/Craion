@@ -1,0 +1,99 @@
+{
+  "experiment": "V4",
+  "description": "Final: bursts of 250/1000 appends and 200 renames (sweep interval 5 s for v2)",
+  "repetitions": 5,
+  "conditions": [
+    {
+      "name": "burst_250",
+      "variable": "burst_size",
+      "value": 250,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 250,
+        "target_size_bytes": 8192,
+        "categories": [
+          "memo"
+        ]
+      },
+      "inter_op_delay_s": 0.0,
+      "idle_before_s": 0.0
+    },
+    {
+      "name": "burst_1000",
+      "variable": "burst_size",
+      "value": 1000,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 1000,
+        "target_size_bytes": 8192,
+        "categories": [
+          "memo"
+        ]
+      },
+      "inter_op_delay_s": 0.0,
+      "idle_before_s": 0.0
+    },
+    {
+      "name": "burst_rename_200",
+      "variable": "burst_size",
+      "value": "200 renames",
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 200,
+        "target_size_bytes": 8192,
+        "categories": [
+          "memo"
+        ]
+      },
+      "inter_op_delay_s": 0.0,
+      "idle_before_s": 0.0
+    }
+  ],
+  "observer": "auto",
+  "engine": "v2",
+  "v2_settings": {
+    "correlation_window_s": 1.0,
+    "hash_workers": 2,
+    "sweep_interval_s": 30.0,
+    "startup_check": true
+  },
+  "detection_deadline_s": 5.0,
+  "settle_time_s": 3.0,
+  "base_seed": 7919,
+  "started_at_unix": 1796063720.436857,
+  "duration_s": 646.2954821586609,
+  "system": {
+    "collected_at": "2026-11-30T18:46:06.744374+00:00",
+    "craion_version": "1.0.1",
+    "python": "3.12.8",
+    "implementation": "CPython",
+    "os": "Windows",
+    "os_release": "10",
+    "platform": "Windows-10-10.0.17763-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_logical": 2,
+    "cpu_physical": 2,
+    "cpu_freq_mhz": 3110.0,
+    "ram_total_gb": 6.0,
+    "filesystem_note": "see docs/methodology.md; filesystem type not auto-detected",
+    "packages": {
+      "watchdog": "7.1.1",
+      "reportlab": "5.1.2",
+      "python-docx": "1.2.0",
+      "openpyxl": "3.1.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "PyYAML": "6.0.4",
+      "pytest": "9.2.0"
+    },
+    "pid": 5680
+  }
+}

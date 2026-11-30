@@ -1,0 +1,82 @@
+{
+  "experiment": "V7",
+  "description": "Final: resources, 2000 idle canaries and 30 ops/s load",
+  "repetitions": 5,
+  "conditions": [
+    {
+      "name": "idle_2000",
+      "variable": "n_canaries",
+      "value": 2000,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 2000,
+        "target_size_bytes": 8192,
+        "categories": [
+          "memo"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 10.0
+    },
+    {
+      "name": "load_8KB_30ops_s",
+      "variable": "load",
+      "value": "300 appends @30/s, 8KB",
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 300,
+        "target_size_bytes": 8192,
+        "categories": [
+          "memo"
+        ]
+      },
+      "inter_op_delay_s": 0.03333333333333333,
+      "idle_before_s": 2.0
+    }
+  ],
+  "observer": "auto",
+  "engine": "v2",
+  "v2_settings": {
+    "correlation_window_s": 1.0,
+    "hash_workers": 2,
+    "sweep_interval_s": 30.0,
+    "startup_check": true
+  },
+  "detection_deadline_s": 5.0,
+  "settle_time_s": 3.0,
+  "base_seed": 7919,
+  "started_at_unix": 1796064861.1195498,
+  "duration_s": 786.2056376934052,
+  "system": {
+    "collected_at": "2026-11-30T19:07:27.462503+00:00",
+    "craion_version": "1.0.1",
+    "python": "3.12.8",
+    "implementation": "CPython",
+    "os": "Windows",
+    "os_release": "10",
+    "platform": "Windows-10-10.0.17763-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_logical": 2,
+    "cpu_physical": 2,
+    "cpu_freq_mhz": 3110.0,
+    "ram_total_gb": 6.0,
+    "filesystem_note": "see docs/methodology.md; filesystem type not auto-detected",
+    "packages": {
+      "watchdog": "7.1.1",
+      "reportlab": "5.1.2",
+      "python-docx": "1.2.0",
+      "openpyxl": "3.1.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "PyYAML": "6.0.4",
+      "pytest": "9.2.0"
+    },
+    "pid": 5680
+  }
+}

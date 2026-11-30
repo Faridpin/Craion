@@ -2,6 +2,28 @@
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.0.0] — 2026-11-30 — Improved engine
+
+Developed on branch `develop-v2`. Improvements were selected from the measured
+baseline weaknesses; see `docs/v2_changes.md` for each change's problem, rationale,
+design and measured effect.
+
+### Added
+- v2.0 detection engine (`monitoring.engine: v2`, `--engine v2`); v1.0 engine unchanged and still selectable.
+- I1: canary tracking across rename/move, including file-ID matching for Windows moves.
+- I2: integrity-aware severities (high / medium / info); metadata-only changes are informational.
+- I3: per-canary incident correlation, one alert per incident.
+- I4: asynchronous, coalesced hashing in background workers.
+- I6: event-based and sequence-level evaluation metrics.
+- I7: startup integrity check and periodic stat-based integrity sweep.
+- Final evaluation suite V1–V7 (new scenarios, seed 7919), `experiments/run_final.*`,
+  `craion compare-engines` and `reports/v2_comparison.md`.
+- Streamlit dashboard (`dashboard/app.py`) with a tested data layer (`craion.dashboard_data`).
+- New benign test operation `save_identical` (used only in the final suite).
+
+### Changed
+- Default engine is v2. Baseline scripts now pass `--engine v1` explicitly.
+
 ## [1.0.1] — 2026-11-30 — Windows baseline
 
 ### Added

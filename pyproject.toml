@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "craion"
-version = "1.0.1"
+version = "2.0.0"
 description = "CRAION: research prototype for evaluating canary-based ransomware detection mechanisms (baseline v1.0)"
 readme = "README.md"
 requires-python = ">=3.11"

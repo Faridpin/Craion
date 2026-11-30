@@ -1,0 +1,3239 @@
+{
+  "V1": {
+    "meta": {
+      "experiment": "V1",
+      "description": "Final: all positive operations, 4 formats, 128 KB, 'contract' content",
+      "repetitions": 5,
+      "detection_deadline_s": 5.0,
+      "observer": "auto",
+      "engine": "v2",
+      "v2_settings": {
+        "correlation_window_s": 1.0,
+        "hash_workers": 2,
+        "sweep_interval_s": 30.0,
+        "startup_check": true
+      }
+    },
+    "conditions": {
+      "ops_128KB_contract": {
+        "classification": {
+          "TP": 320,
+          "FN": 0,
+          "FP": 0,
+          "TN": 0,
+          "n_trials": 320,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null,
+          "fnr": 0.0
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "precision": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "fpr": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 631.55764,
+            "sd": 181.05290040336757,
+            "ci95": 224.77082833667816
+          }
+        },
+        "latency_ms": {
+          "n": 320,
+          "mean": 723.2384912499999,
+          "median": 574.1959,
+          "p95": 1964.3582200000046,
+          "min": 0.0,
+          "max": 3747.5523000000003,
+          "std": 632.1574991013398
+        },
+        "latency_from_start_ms": {
+          "n": 320,
+          "mean": 724.798775625,
+          "median": 577.7853,
+          "p95": 1964.3582200000046,
+          "min": 0.0,
+          "max": 3747.5523000000003,
+          "std": 632.3896120623131
+        },
+        "op_duration_ms": {
+          "n": 320,
+          "mean": 1.560284375,
+          "median": 0.0,
+          "p95": 7.375915000000001,
+          "min": 0.0,
+          "max": 105.01180000000001,
+          "std": 8.577635393968167
+        },
+        "reliability": {
+          "n_positive": 320,
+          "event_recorded_rate": 1.0,
+          "type_correct_rate": 1.0,
+          "mean_events_per_trial": 1.76875,
+          "mean_alerts_per_detected_trial": 1.0,
+          "duplicate_alert_rate": 0.0
+        },
+        "late_alerts": 0,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 74.66354119999997,
+            "sd": 2.1732915134606308,
+            "ci95": 2.6980652207686644
+          },
+          "verify_all_time_s": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.021317999999999997,
+            "sd": 0.008733590183881998,
+            "ci95": 0.010842446023293451
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.14344556,
+            "sd": 0.27219320705228484,
+            "ci95": 0.3379183237631306
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 113.2,
+            "sd": 1.6431676725154982,
+            "ci95": 2.03993505778983
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 64.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 0.740625,
+            "sd": 0.682742773899878,
+            "ci95": 0.8476012175914448
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 122777.009375,
+            "sd": 45.35369975045793,
+            "ci95": 56.30502818972686
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 64.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 85.46,
+              "sd": 13.737467015429011,
+              "ci95": 17.054583679281066
+            },
+            "cpu_percent_max": 100.0,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.69453125,
+              "sd": 0.3586035367673209,
+              "ci95": 0.4451937186539206
+            },
+            "rss_mb_max": 24.3359375,
+            "n_samples": 5
+          },
+          "ops": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 5.805714285714286,
+              "sd": 1.7607129817439395,
+              "ci95": 2.1858634381886253
+            },
+            "cpu_percent_max": 90.1,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.696285451680673,
+              "sd": 0.02975321767945652,
+              "ci95": 0.03693757663419652
+            },
+            "rss_mb_max": 24.70703125,
+            "n_samples": 174
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.6792727272727273,
+              "sd": 1.011417955640365,
+              "ci95": 1.2556399327345213
+            },
+            "cpu_percent_max": 25.0,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.743408600514066,
+              "sd": 0.026731779051449658,
+              "ci95": 0.03318656650581689
+            },
+            "rss_mb_max": 23.79296875,
+            "n_samples": 95
+          }
+        },
+        "event_processing_ms": {
+          "n": 566,
+          "mean": 18.288633568904594,
+          "median": 2.354,
+          "p95": 47.04475,
+          "min": 0.0653,
+          "max": 2858.7878,
+          "std": 130.79254218571384
+        },
+        "event_hash_ms": {
+          "n": 326,
+          "mean": 30.823876380368095,
+          "median": 8.6815,
+          "p95": 65.3791,
+          "min": 0.8551,
+          "max": 2858.1588,
+          "std": 171.23269055611323
+        },
+        "event_types": {
+          "modified": 164,
+          "deleted": 160,
+          "attrib": 81,
+          "replaced": 80,
+          "renamed": 40,
+          "moved": 40,
+          "integrity": 1
+        },
+        "events_with_error": 0,
+        "value": "pdf|docx|xlsx|txt",
+        "event_based": {
+          "covered_rate": 1.0,
+          "expected_type_observed_rate": 1.0,
+          "eventually_alerted_rate": 1.0
+        },
+        "sequences": {
+          "n_sequences": 0
+        }
+      }
+    }
+  },
+  "V2": {
+    "meta": {
+      "experiment": "V2",
+      "description": "Final: benign-heavy workload incl. identical saves, 4 formats, 32 KB",
+      "repetitions": 5,
+      "detection_deadline_s": 5.0,
+      "observer": "auto",
+      "engine": "v2",
+      "v2_settings": {
+        "correlation_window_s": 1.0,
+        "hash_workers": 2,
+        "sweep_interval_s": 30.0,
+        "startup_check": true
+      }
+    },
+    "conditions": {
+      "benign_workload_32KB_memo": {
+        "classification": {
+          "TP": 151,
+          "FN": 9,
+          "FP": 39,
+          "TN": 286,
+          "n_trials": 485,
+          "precision": 0.7947368421052632,
+          "recall": 0.94375,
+          "f1": 0.8628571428571428,
+          "fpr": 0.12,
+          "fnr": 0.05625
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 0.94375,
+            "sd": 0.06404344228724748,
+            "ci95": 0.07950768830748381
+          },
+          "precision": {
+            "n": 5,
+            "mean": 0.7943426132899817,
+            "sd": 0.014865844772209003,
+            "ci95": 0.01845542510464938
+          },
+          "fpr": {
+            "n": 5,
+            "mean": 0.12000000000000002,
+            "sd": 0.006880209161537815,
+            "ci95": 0.008541538461538462
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 758.6303700000001,
+            "sd": 200.59698546825987,
+            "ci95": 249.03412475077215
+          }
+        },
+        "latency_ms": {
+          "n": 151,
+          "mean": 830.6881476821192,
+          "median": 719.8891,
+          "p95": 2059.42915,
+          "min": 36.056,
+          "max": 4486.175700000001,
+          "std": 710.6050235733791
+        },
+        "latency_from_start_ms": {
+          "n": 151,
+          "mean": 832.1110198675497,
+          "median": 719.8891,
+          "p95": 2059.42915,
+          "min": 36.056,
+          "max": 4486.175700000001,
+          "std": 711.0008473640906
+        },
+        "op_duration_ms": {
+          "n": 160,
+          "mean": 27.983836874999998,
+          "median": 0.0,
+          "p95": 10.659974999999992,
+          "min": 0.0,
+          "max": 4262.5602,
+          "std": 336.9142092737808
+        },
+        "reliability": {
+          "n_positive": 160,
+          "event_recorded_rate": 1.0,
+          "type_correct_rate": 1.0,
+          "mean_events_per_trial": 1.7625,
+          "mean_alerts_per_detected_trial": 1.0264900662251655,
+          "duplicate_alert_rate": 0.025
+        },
+        "late_alerts": 11,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 21.366175000000112,
+            "sd": 0.3059018285489102,
+            "ci95": 0.3797663955642665
+          },
+          "verify_all_time_s": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.015680399999999997,
+            "sd": 0.0032001683236979896,
+            "ci95": 0.003972896779515038
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.325267,
+            "sd": 0.35925031962869564,
+            "ci95": 0.44599667690082684
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 89.0,
+            "sd": 1.0,
+            "ci95": 1.241464941107883
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 40.8,
+            "sd": 0.8366600265340756,
+            "ci95": 1.038684090568446
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 1.484375,
+            "sd": 1.4635463004078484,
+            "ci95": 1.8169414216444897
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 32096.190909090907,
+            "sd": 13.306894359691409,
+            "ci95": 16.520042822583118
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 88.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 4,
+              "mean": 90.225,
+              "sd": 12.625206268942039,
+              "ci95": 20.086703173886782
+            },
+            "cpu_percent_max": 99.5,
+            "rss_mb_mean": {
+              "n": 4,
+              "mean": 23.7138671875,
+              "sd": 0.17391588374596675,
+              "ci95": 0.2767001710398331
+            },
+            "rss_mb_max": 23.875,
+            "n_samples": 4
+          },
+          "ops": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 5.393239847462933,
+              "sd": 2.300343307111347,
+              "ci95": 2.855795568290901
+            },
+            "cpu_percent_max": 99.7,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.763193306849228,
+              "sd": 0.08344187592710414,
+              "ci95": 0.10359016358377363
+            },
+            "rss_mb_max": 24.72265625,
+            "n_samples": 259
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 1.999621212121212,
+              "sd": 3.159056958795843,
+              "ci95": 3.9218584613079295
+            },
+            "cpu_percent_max": 66.5,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.795084635416664,
+              "sd": 0.07429028014356348,
+              "ci95": 0.09222877826331717
+            },
+            "rss_mb_max": 23.87109375,
+            "n_samples": 90
+          }
+        },
+        "event_processing_ms": {
+          "n": 445,
+          "mean": 52.58338786516855,
+          "median": 2.8479,
+          "p95": 52.93623999999998,
+          "min": 0.1066,
+          "max": 11159.6435,
+          "std": 569.2380589170976
+        },
+        "event_hash_ms": {
+          "n": 285,
+          "mean": 80.99897578947369,
+          "median": 9.2735,
+          "p95": 57.83808,
+          "min": 0.9605,
+          "max": 11159.0399,
+          "std": 710.0853054990522
+        },
+        "event_types": {
+          "deleted": 120,
+          "modified": 106,
+          "attrib": 99,
+          "replaced": 80,
+          "moved": 20,
+          "renamed": 20
+        },
+        "events_with_error": 0,
+        "value": "mixed",
+        "event_based": {
+          "covered_rate": 0.94375,
+          "expected_type_observed_rate": 0.94375,
+          "eventually_alerted_rate": 1.0
+        },
+        "sequences": {
+          "n_sequences": 0
+        }
+      }
+    }
+  },
+  "V3": {
+    "meta": {
+      "experiment": "V3",
+      "description": "Final: follow-the-canary sequences (rename/move, then modify/delete), 1.5 s apart",
+      "repetitions": 5,
+      "detection_deadline_s": 5.0,
+      "observer": "auto",
+      "engine": "v2",
+      "v2_settings": {
+        "correlation_window_s": 1.0,
+        "hash_workers": 2,
+        "sweep_interval_s": 30.0,
+        "startup_check": true
+      }
+    },
+    "conditions": {
+      "rename_then_append": {
+        "classification": {
+          "TP": 134,
+          "FN": 26,
+          "FP": 0,
+          "TN": 0,
+          "n_trials": 160,
+          "precision": 1.0,
+          "recall": 0.8375,
+          "f1": 0.9115646258503401,
+          "fpr": null,
+          "fnr": 0.1625
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 0.8375,
+            "sd": 0.09732757188998398,
+            "ci95": 0.12082876830457222
+          },
+          "precision": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "fpr": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 971.7472999999998,
+            "sd": 362.5793578115744,
+            "ci95": 450.1295610924803
+          }
+        },
+        "latency_ms": {
+          "n": 134,
+          "mean": 1125.3919164179106,
+          "median": 1025.88755,
+          "p95": 2504.0034649999984,
+          "min": -23.3593,
+          "max": 3943.1113,
+          "std": 677.0614478587177
+        },
+        "latency_from_start_ms": {
+          "n": 134,
+          "mean": 1127.6700059701493,
+          "median": 1026.82325,
+          "p95": 2504.0034649999984,
+          "min": 0.0,
+          "max": 3946.6234999999997,
+          "std": 676.8869932975758
+        },
+        "op_duration_ms": {
+          "n": 160,
+          "mean": 1.9079000000000002,
+          "median": 0.0,
+          "p95": 14.211074999999992,
+          "min": 0.0,
+          "max": 33.2123,
+          "std": 5.273510783317032
+        },
+        "reliability": {
+          "n_positive": 160,
+          "event_recorded_rate": 0.96875,
+          "type_correct_rate": 0.9625,
+          "mean_events_per_trial": 1.5375,
+          "mean_alerts_per_detected_trial": 1.0223880597014925,
+          "duplicate_alert_rate": 0.01875
+        },
+        "late_alerts": 6,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 4.959845799999949,
+            "sd": 1.9373034713222714,
+            "ci95": 2.405094339933201
+          },
+          "verify_all_time_s": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.0238116,
+            "sd": 0.005045147054348366,
+            "ci95": 0.0062633731907072035
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.1899531,
+            "sd": 0.37017648664324965,
+            "ci95": 0.459561130190085
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 49.2,
+            "sd": 0.8366600265340756,
+            "ci95": 1.038684090568446
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 28.6,
+            "sd": 4.33589667773576,
+            "ci95": 5.382863713675091
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 0.14375,
+            "sd": 0.06846531968814576,
+            "ci95": 0.08499729407457626
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 26607.325,
+            "sd": 4.577757024460778,
+            "ci95": 5.683124854778399
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 16.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": 0.0
+            },
+            "cpu_percent_max": 0.0,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.47578125,
+              "sd": 0.021993262906655073,
+              "ci95": 0.027303864839180732
+            },
+            "rss_mb_max": 23.50390625,
+            "n_samples": 5
+          },
+          "ops": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.1838968461939579,
+              "sd": 0.12631965118078747,
+              "ci95": 0.15682141831392465
+            },
+            "cpu_percent_max": 37.5,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.5629329594681,
+              "sd": 0.027251927485770603,
+              "ci95": 0.03383231255119851
+            },
+            "rss_mb_max": 24.60546875,
+            "n_samples": 1705
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.27125,
+              "sd": 0.40150108966228226,
+              "ci95": 0.49844952663233616
+            },
+            "cpu_percent_max": 14.3,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.5359375,
+              "sd": 0.0266942961926092,
+              "ci95": 0.03314003285067397
+            },
+            "rss_mb_max": 23.57421875,
+            "n_samples": 92
+          }
+        },
+        "event_processing_ms": {
+          "n": 246,
+          "mean": 25.01305650406504,
+          "median": 2.5208500000000003,
+          "p95": 32.972425,
+          "min": 0.1853,
+          "max": 3039.5376,
+          "std": 202.40276984435184
+        },
+        "event_hash_ms": {
+          "n": 164,
+          "mean": 37.22584268292683,
+          "median": 10.5521,
+          "p95": 39.916805,
+          "min": 0.8436,
+          "max": 3038.9734000000003,
+          "std": 247.1791118619874
+        },
+        "event_types": {
+          "renamed": 80,
+          "attrib": 80,
+          "modified": 80,
+          "integrity": 4,
+          "missing": 2
+        },
+        "events_with_error": 0,
+        "value": "rename->append",
+        "event_based": {
+          "covered_rate": 0.9625,
+          "expected_type_observed_rate": 0.9625,
+          "eventually_alerted_rate": 0.90625
+        },
+        "sequences": {
+          "n_sequences": 80,
+          "sequence_recall": 1.0,
+          "all_steps_covered_rate": 0.9375,
+          "alerts_per_sequence": 1.75,
+          "sequence_latency_ms": {
+            "n": 80,
+            "mean": 1399.2165791999998,
+            "median": 1061.6760319999999,
+            "p95": 3216.8392831999995,
+            "min": 11.262208,
+            "max": 8936.647168,
+            "std": 1429.2924338613916
+          }
+        }
+      },
+      "rename_then_delete": {
+        "classification": {
+          "TP": 135,
+          "FN": 25,
+          "FP": 0,
+          "TN": 0,
+          "n_trials": 160,
+          "precision": 1.0,
+          "recall": 0.84375,
+          "f1": 0.9152542372881356,
+          "fpr": null,
+          "fnr": 0.15625
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 0.84375,
+            "sd": 0.03125,
+            "ci95": 0.038795779409621346
+          },
+          "precision": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "fpr": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 1027.7985700000002,
+            "sd": 248.3245690166013,
+            "ci95": 308.28624644983535
+          }
+        },
+        "latency_ms": {
+          "n": 135,
+          "mean": 1241.7001074074076,
+          "median": 992.3477,
+          "p95": 3229.0445099999993,
+          "min": 0.0,
+          "max": 4854.0915,
+          "std": 859.533212597374
+        },
+        "latency_from_start_ms": {
+          "n": 135,
+          "mean": 1244.0395637037038,
+          "median": 1010.8269999999999,
+          "p95": 3231.7118699999987,
+          "min": 0.0,
+          "max": 4854.0915,
+          "std": 859.3926146900708
+        },
+        "op_duration_ms": {
+          "n": 160,
+          "mean": 2.37143,
+          "median": 0.0,
+          "p95": 11.702944999999987,
+          "min": 0.0,
+          "max": 100.4274,
+          "std": 10.30202367385062
+        },
+        "reliability": {
+          "n_positive": 160,
+          "event_recorded_rate": 0.96875,
+          "type_correct_rate": 0.95,
+          "mean_events_per_trial": 1.5,
+          "mean_alerts_per_detected_trial": 1.0148148148148148,
+          "duplicate_alert_rate": 0.0125
+        },
+        "late_alerts": 8,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 4.056532319999951,
+            "sd": 0.9173812594970099,
+            "ci95": 1.138896671294931
+          },
+          "verify_all_time_s": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.0187608,
+            "sd": 0.008844326158617175,
+            "ci95": 0.01097992085364658
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.03946694,
+            "sd": 0.28714447269208054,
+            "ci95": 0.3564797958801279
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 48.0,
+            "sd": 1.0,
+            "ci95": 1.241464941107883
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 29.0,
+            "sd": 1.5811388300841898,
+            "ci95": 1.9629284245738559
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 2.525,
+            "sd": 3.6422273834152636,
+            "ci95": 4.521697604053149
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 26607.325,
+            "sd": 4.577757024460778,
+            "ci95": 5.683124854778399
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 16.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": 0.0
+            },
+            "cpu_percent_max": 0.0,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.4984375,
+              "sd": 0.044674932673424365,
+              "ci95": 0.05546236266041142
+            },
+            "rss_mb_max": 23.5546875,
+            "n_samples": 5
+          },
+          "ops": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.37882879502890343,
+              "sd": 0.2905131547022516,
+              "ci95": 0.3606618964934961
+            },
+            "cpu_percent_max": 99.8,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.50655914025956,
+              "sd": 0.13211085865513436,
+              "ci95": 0.16401099936000824
+            },
+            "rss_mb_max": 24.58984375,
+            "n_samples": 1663
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": 0.0
+            },
+            "cpu_percent_max": 0.0,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.47578125,
+              "sd": 0.1535757476097911,
+              "ci95": 0.1906589064619884
+            },
+            "rss_mb_max": 23.59765625,
+            "n_samples": 112
+          }
+        },
+        "event_processing_ms": {
+          "n": 240,
+          "mean": 62.835609999999996,
+          "median": 0.63975,
+          "p95": 7.063369999999993,
+          "min": 0.16090000000000002,
+          "max": 8004.650099999999,
+          "std": 634.7604557964178
+        },
+        "event_hash_ms": {
+          "n": 80,
+          "mean": 186.48262875,
+          "median": 2.4877000000000002,
+          "p95": 10.50429999999998,
+          "min": 0.9027,
+          "max": 8003.6281,
+          "std": 1093.356275691252
+        },
+        "event_types": {
+          "renamed": 80,
+          "attrib": 80,
+          "deleted": 76,
+          "missing": 4
+        },
+        "events_with_error": 0,
+        "value": "rename->delete",
+        "event_based": {
+          "covered_rate": 0.94375,
+          "expected_type_observed_rate": 0.925,
+          "eventually_alerted_rate": 0.91875
+        },
+        "sequences": {
+          "n_sequences": 80,
+          "sequence_recall": 1.0,
+          "all_steps_covered_rate": 0.9,
+          "alerts_per_sequence": 1.7875,
+          "sequence_latency_ms": {
+            "n": 80,
+            "mean": 1915.05648,
+            "median": 1113.097088,
+            "p95": 5987.769868799998,
+            "min": 595.862272,
+            "max": 18249.942528,
+            "std": 2576.950961825711
+          }
+        }
+      },
+      "move_then_append": {
+        "classification": {
+          "TP": 143,
+          "FN": 17,
+          "FP": 0,
+          "TN": 0,
+          "n_trials": 160,
+          "precision": 1.0,
+          "recall": 0.89375,
+          "f1": 0.9438943894389439,
+          "fpr": null,
+          "fnr": 0.10625
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 0.89375,
+            "sd": 0.04739297152532219,
+            "ci95": 0.05883671260361169
+          },
+          "precision": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "fpr": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 1095.42452,
+            "sd": 206.8088439823434,
+            "ci95": 256.74592931512933
+          }
+        },
+        "latency_ms": {
+          "n": 143,
+          "mean": 1191.1516657342659,
+          "median": 1029.2164,
+          "p95": 2547.129390000001,
+          "min": -21.519,
+          "max": 4913.045300000001,
+          "std": 804.169468232005
+        },
+        "latency_from_start_ms": {
+          "n": 143,
+          "mean": 1192.5270860139858,
+          "median": 1029.2164,
+          "p95": 2547.129390000001,
+          "min": 0.0,
+          "max": 4913.045300000001,
+          "std": 803.9615566165937
+        },
+        "op_duration_ms": {
+          "n": 160,
+          "mean": 1.82138375,
+          "median": 0.0,
+          "p95": 11.578639999999991,
+          "min": 0.0,
+          "max": 65.28490000000001,
+          "std": 6.7534850766652745
+        },
+        "reliability": {
+          "n_positive": 160,
+          "event_recorded_rate": 0.95625,
+          "type_correct_rate": 0.95,
+          "mean_events_per_trial": 2.03125,
+          "mean_alerts_per_detected_trial": 1.06993006993007,
+          "duplicate_alert_rate": 0.0625
+        },
+        "late_alerts": 8,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 3.9743958599998224,
+            "sd": 0.5775135103850529,
+            "ci95": 0.7169627761591866
+          },
+          "verify_all_time_s": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.0203364,
+            "sd": 0.006560924881447738,
+            "ci95": 0.008145158221559761
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.16458046,
+            "sd": 0.2821521331646954,
+            "ci95": 0.35028198138277217
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 65.0,
+            "sd": 0.7071067811865476,
+            "ci95": 0.877848278462742
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 31.4,
+            "sd": 1.140175425099138,
+            "ci95": 1.4154878169733571
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 0.578125,
+            "sd": 0.9182928284321946,
+            "ci95": 1.140028352169366
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 26607.325,
+            "sd": 4.577757024460778,
+            "ci95": 5.683124854778399
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 16.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": 0.0
+            },
+            "cpu_percent_max": 0.0,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.46875,
+              "sd": 0.037160737481329,
+              "ci95": 0.046133752768783606
+            },
+            "rss_mb_max": 23.5078125,
+            "n_samples": 5
+          },
+          "ops": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.4691700641884154,
+              "sd": 0.34225519609056143,
+              "ci95": 0.42489782685843586
+            },
+            "cpu_percent_max": 95.5,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.548378420594595,
+              "sd": 0.036449641194549395,
+              "ci95": 0.04525095165899473
+            },
+            "rss_mb_max": 24.6171875,
+            "n_samples": 1681
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.10416666666666667,
+              "sd": 0.23292374765622811,
+              "ci95": 0.2891666666666667
+            },
+            "cpu_percent_max": 12.5,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.5296875,
+              "sd": 0.038033317014494014,
+              "ci95": 0.04721702966753626
+            },
+            "rss_mb_max": 23.56640625,
+            "n_samples": 120
+          }
+        },
+        "event_processing_ms": {
+          "n": 325,
+          "mean": 47.19718246153846,
+          "median": 1.5709,
+          "p95": 34.98264000000001,
+          "min": 0.15880000000000002,
+          "max": 5048.340099999999,
+          "std": 381.2910804147332
+        },
+        "event_hash_ms": {
+          "n": 160,
+          "mean": 94.700040625,
+          "median": 11.88405,
+          "p95": 49.64623499999999,
+          "min": 1.2545,
+          "max": 5047.8985999999995,
+          "std": 540.0738158785498
+        },
+        "event_types": {
+          "deleted": 80,
+          "moved": 80,
+          "attrib": 80,
+          "modified": 80,
+          "missing": 5
+        },
+        "events_with_error": 0,
+        "value": "move->append",
+        "event_based": {
+          "covered_rate": 0.975,
+          "expected_type_observed_rate": 0.95625,
+          "eventually_alerted_rate": 0.9625
+        },
+        "sequences": {
+          "n_sequences": 80,
+          "sequence_recall": 1.0,
+          "all_steps_covered_rate": 0.95,
+          "alerts_per_sequence": 1.9125,
+          "sequence_latency_ms": {
+            "n": 80,
+            "mean": 1725.2892288000003,
+            "median": 1088.547072,
+            "p95": 4826.404185599999,
+            "min": 20.167936,
+            "max": 18449.848064,
+            "std": 2333.3497616299014
+          }
+        }
+      },
+      "move_then_delete": {
+        "classification": {
+          "TP": 142,
+          "FN": 18,
+          "FP": 0,
+          "TN": 0,
+          "n_trials": 160,
+          "precision": 1.0,
+          "recall": 0.8875,
+          "f1": 0.9403973509933775,
+          "fpr": null,
+          "fnr": 0.1125
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 0.8875,
+            "sd": 0.07843687748756958,
+            "ci95": 0.09737663349079181
+          },
+          "precision": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "fpr": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 1118.3509,
+            "sd": 302.89512764361814,
+            "ci95": 376.0336818019491
+          }
+        },
+        "latency_ms": {
+          "n": 142,
+          "mean": 1224.3673556338028,
+          "median": 1164.22885,
+          "p95": 2971.368474999996,
+          "min": -2770.3421000000003,
+          "max": 4814.5603,
+          "std": 782.9828998892633
+        },
+        "latency_from_start_ms": {
+          "n": 142,
+          "mean": 1300.006614084507,
+          "median": 1186.3733,
+          "p95": 3159.376799999998,
+          "min": 0.0,
+          "max": 5204.9657,
+          "std": 798.4428723358258
+        },
+        "op_duration_ms": {
+          "n": 160,
+          "mean": 67.53322499999999,
+          "median": 0.0,
+          "p95": 27.01207499999996,
+          "min": 0.0,
+          "max": 4309.4063,
+          "std": 480.2265140767563
+        },
+        "reliability": {
+          "n_positive": 160,
+          "event_recorded_rate": 0.96875,
+          "type_correct_rate": 0.96875,
+          "mean_events_per_trial": 2.0,
+          "mean_alerts_per_detected_trial": 1.0140845070422535,
+          "duplicate_alert_rate": 0.0125
+        },
+        "late_alerts": 7,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 3.6701163599998834,
+            "sd": 0.05886929591643315,
+            "ci95": 0.07308416698795722
+          },
+          "verify_all_time_s": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.021310799999999998,
+            "sd": 0.006157845378052294,
+            "ci95": 0.007644749149615142
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.1551313,
+            "sd": 0.22424073410931614,
+            "ci95": 0.27838700976501063
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 64.0,
+            "sd": 1.0,
+            "ci95": 1.241464941107883
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 30.2,
+            "sd": 1.9235384061671343,
+            "ci95": 2.388005494131033
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 0.134375,
+            "sd": 0.04501518840902479,
+            "ci95": 0.05588477822717022
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 26607.325,
+            "sd": 4.577757024460778,
+            "ci95": 5.683124854778399
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 16.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.0,
+              "sd": 0.0,
+              "ci95": 0.0
+            },
+            "cpu_percent_max": 0.0,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.45078125,
+              "sd": 0.046679278894655174,
+              "ci95": 0.05795068822391153
+            },
+            "rss_mb_max": 23.515625,
+            "n_samples": 5
+          },
+          "ops": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.2288239875174433,
+              "sd": 0.1229368414440824,
+              "ci95": 0.15262177862336693
+            },
+            "cpu_percent_max": 28.7,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.539728794946065,
+              "sd": 0.05352878075359105,
+              "ci95": 0.06645410464583369
+            },
+            "rss_mb_max": 24.515625,
+            "n_samples": 1680
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.5486842105263158,
+              "sd": 0.7649445963316974,
+              "ci95": 0.949651898235724
+            },
+            "cpu_percent_max": 22.2,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.51953125,
+              "sd": 0.04728015014418049,
+              "ci95": 0.0586966488143169
+            },
+            "rss_mb_max": 23.57421875,
+            "n_samples": 98
+          }
+        },
+        "event_processing_ms": {
+          "n": 320,
+          "mean": 1.33589125,
+          "median": 0.43725,
+          "p95": 4.665990000000004,
+          "min": 0.1372,
+          "max": 18.534,
+          "std": 2.011201383393194
+        },
+        "event_hash_ms": {
+          "n": 80,
+          "mean": 2.930975,
+          "median": 1.9661000000000002,
+          "p95": 6.984649999999994,
+          "min": 0.8068,
+          "max": 16.835,
+          "std": 2.534473042251334
+        },
+        "event_types": {
+          "deleted": 158,
+          "moved": 80,
+          "attrib": 80,
+          "missing": 2
+        },
+        "events_with_error": 0,
+        "value": "move->delete",
+        "event_based": {
+          "covered_rate": 0.95,
+          "expected_type_observed_rate": 0.95,
+          "eventually_alerted_rate": 0.9625
+        },
+        "sequences": {
+          "n_sequences": 80,
+          "sequence_recall": 1.0,
+          "all_steps_covered_rate": 0.9,
+          "alerts_per_sequence": 1.8625,
+          "sequence_latency_ms": {
+            "n": 80,
+            "mean": 1862.3241792000001,
+            "median": 1226.9483519999999,
+            "p95": 6449.841791999998,
+            "min": 579.607552,
+            "max": 12873.31072,
+            "std": 2204.415329977206
+          }
+        }
+      }
+    }
+  },
+  "V4": {
+    "meta": {
+      "experiment": "V4",
+      "description": "Final: bursts of 250/1000 appends and 200 renames (sweep interval 5 s for v2)",
+      "repetitions": 5,
+      "detection_deadline_s": 5.0,
+      "observer": "auto",
+      "engine": "v2",
+      "v2_settings": {
+        "correlation_window_s": 1.0,
+        "hash_workers": 2,
+        "sweep_interval_s": 30.0,
+        "startup_check": true
+      }
+    },
+    "conditions": {
+      "burst_250": {
+        "classification": {
+          "TP": 778,
+          "FN": 472,
+          "FP": 0,
+          "TN": 0,
+          "n_trials": 1250,
+          "precision": 1.0,
+          "recall": 0.6224,
+          "f1": 0.7672583826429981,
+          "fpr": null,
+          "fnr": 0.3776
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 0.6224000000000001,
+            "sd": 0.44268815208902984,
+            "ci95": 0.549581820662365
+          },
+          "precision": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "fpr": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 3685.56317,
+            "sd": 1015.1256070311125,
+            "ci95": 1260.2428519499842
+          }
+        },
+        "latency_ms": {
+          "n": 778,
+          "mean": 2929.3019185089975,
+          "median": 3211.00985,
+          "p95": 4845.839800000001,
+          "min": 0.0,
+          "max": 4998.472900000001,
+          "std": 1504.8249201496164
+        },
+        "latency_from_start_ms": {
+          "n": 778,
+          "mean": 2930.344915552699,
+          "median": 3211.2601999999997,
+          "p95": 4849.395385,
+          "min": 0.0,
+          "max": 4998.472900000001,
+          "std": 1505.0449267734093
+        },
+        "op_duration_ms": {
+          "n": 1250,
+          "mean": 0.81095504,
+          "median": 0.0,
+          "p95": 1.2624449999999956,
+          "min": 0.0,
+          "max": 171.04659999999998,
+          "std": 6.191389345424813
+        },
+        "reliability": {
+          "n_positive": 1250,
+          "event_recorded_rate": 1.0,
+          "type_correct_rate": 1.0,
+          "mean_events_per_trial": 1.3064,
+          "mean_alerts_per_detected_trial": 1.1259640102827764,
+          "duplicate_alert_rate": 0.18
+        },
+        "late_alerts": 654,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 12.253181320000113,
+            "sd": 2.5338350898498967,
+            "ci95": 3.1456674305975896
+          },
+          "verify_all_time_s": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.018668799999999996,
+            "sd": 0.004537995614806167,
+            "ci95": 0.00563376245868317
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 0.91363538,
+            "sd": 0.2988705482541848,
+            "ci95": 0.3710373075872622
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 326.6,
+            "sd": 8.142481194328912,
+            "ci95": 10.108604936389588
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 295.0,
+            "sd": 13.209844813622906,
+            "ci95": 16.399559213588635
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 7.05625,
+            "sd": 2.785079000506539,
+            "ci95": 3.4575779373446522
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 7726.8536,
+            "sd": 1.4329566636853441,
+            "ci95": 1.7789654600922744
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 250.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 96.97999999999999,
+              "sd": 6.589157761049586,
+              "ci95": 8.180208351771975
+            },
+            "cpu_percent_max": 100.2,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 24.571875,
+              "sd": 0.19129859855365838,
+              "ci95": 0.23749050338743807
+            },
+            "rss_mb_max": 24.8046875,
+            "n_samples": 5
+          },
+          "ops": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 72.15833333333333,
+              "sd": 22.251936557422493,
+              "ci95": 27.624999107796867
+            },
+            "cpu_percent_max": 129.0,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 24.179752604166666,
+              "sd": 0.3315225052109092,
+              "ci95": 0.41157356740759926
+            },
+            "rss_mb_max": 25.05078125,
+            "n_samples": 18
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 18.891570358403733,
+              "sd": 6.843171762173663,
+              "ci95": 8.495557828718056
+            },
+            "cpu_percent_max": 195.6,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 24.507430659362946,
+              "sd": 0.0979940095956382,
+              "ci95": 0.1216561273515743
+            },
+            "rss_mb_max": 26.21875,
+            "n_samples": 353
+          }
+        },
+        "event_processing_ms": {
+          "n": 1633,
+          "mean": 54.51425192896509,
+          "median": 15.6046,
+          "p95": 105.28897999999994,
+          "min": 0.1825,
+          "max": 5311.7137999999995,
+          "std": 284.77662371074194
+        },
+        "event_hash_ms": {
+          "n": 1633,
+          "mean": 74.64620979791793,
+          "median": 34.7933,
+          "p95": 124.95791999999973,
+          "min": 1.4020000000000001,
+          "max": 5298.510399999999,
+          "std": 316.5582748678085
+        },
+        "event_types": {
+          "modified": 1250,
+          "integrity": 383
+        },
+        "events_with_error": 0,
+        "value": "250",
+        "event_based": {
+          "covered_rate": 0.6224,
+          "expected_type_observed_rate": 0.6144,
+          "eventually_alerted_rate": 1.0
+        },
+        "sequences": {
+          "n_sequences": 0
+        }
+      },
+      "burst_1000": {
+        "classification": {
+          "TP": 780,
+          "FN": 4220,
+          "FP": 0,
+          "TN": 0,
+          "n_trials": 5000,
+          "precision": 1.0,
+          "recall": 0.156,
+          "f1": 0.2698961937716263,
+          "fpr": null,
+          "fnr": 0.844
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 0.156,
+            "sd": 0.17622428890479316,
+            "ci95": 0.21877627644696762
+          },
+          "precision": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "fpr": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 3853.33442,
+            "sd": 520.6456054478392,
+            "ci95": 646.3632659053799
+          }
+        },
+        "latency_ms": {
+          "n": 780,
+          "mean": 3388.568639230769,
+          "median": 3791.7261,
+          "p95": 4803.08099,
+          "min": 21.6703,
+          "max": 4997.5491999999995,
+          "std": 1305.3969978517648
+        },
+        "latency_from_start_ms": {
+          "n": 780,
+          "mean": 3396.732787307692,
+          "median": 3806.39235,
+          "p95": 4809.9954,
+          "min": 21.6703,
+          "max": 6129.914699999999,
+          "std": 1310.46543945414
+        },
+        "op_duration_ms": {
+          "n": 5000,
+          "mean": 2.26269132,
+          "median": 0.0,
+          "p95": 4.101405000000013,
+          "min": 0.0,
+          "max": 1826.4351000000001,
+          "std": 35.38624395612636
+        },
+        "reliability": {
+          "n_positive": 5000,
+          "event_recorded_rate": 0.8342,
+          "type_correct_rate": 0.566,
+          "mean_events_per_trial": 0.9812,
+          "mean_alerts_per_detected_trial": 1.073076923076923,
+          "duplicate_alert_rate": 0.119
+        },
+        "late_alerts": 3984,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 41.997637400000166,
+            "sd": 5.399792615167945,
+            "ci95": 6.703653220984255
+          },
+          "verify_all_time_s": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.014752999999999999,
+            "sd": 0.005016248997009618,
+            "ci95": 0.006227497265655023
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.5602699400000002,
+            "sd": 1.0782543778458602,
+            "ci95": 1.338615007691728
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 981.2,
+            "sd": 310.85478925054383,
+            "ci95": 385.91532263002983
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 953.2,
+            "sd": 281.74048342401915,
+            "ci95": 349.77093266170647
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 10.615625,
+            "sd": 3.241718716109558,
+            "ci95": 4.024480134983275
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 7726.287000000001,
+            "sd": 0.944217136044331,
+            "ci95": 1.1722124711923294
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 1000.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 4,
+              "mean": 89.15,
+              "sd": 1.9052558883257633,
+              "ci95": 3.0312621183262896
+            },
+            "cpu_percent_max": 90.8,
+            "rss_mb_mean": {
+              "n": 4,
+              "mean": 25.591796875,
+              "sd": 0.36382687519916324,
+              "ci95": 0.5788485584418687
+            },
+            "rss_mb_max": 26.05859375,
+            "n_samples": 4
+          },
+          "ops": {
+            "cpu_percent_mean": {
+              "n": 4,
+              "mean": 59.40776143790849,
+              "sd": 35.78843595612314,
+              "ci95": 56.939401606191915
+            },
+            "cpu_percent_max": 143.8,
+            "rss_mb_mean": {
+              "n": 4,
+              "mean": 25.709210963031047,
+              "sd": 0.2951145213736929,
+              "ci95": 0.46952720350554533
+            },
+            "rss_mb_max": 27.6640625,
+            "n_samples": 94
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 39.11253956445445,
+              "sd": 2.485365249407463,
+              "ci95": 3.085493822987215
+            },
+            "cpu_percent_max": 199.3,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 26.019128757250435,
+              "sd": 0.37583041450167193,
+              "ci95": 0.4665802834058695
+            },
+            "rss_mb_max": 28.4375,
+            "n_samples": 344
+          }
+        },
+        "event_processing_ms": {
+          "n": 4906,
+          "mean": 38.63714382388912,
+          "median": 3.6233500000000003,
+          "p95": 113.4208,
+          "min": 0.1615,
+          "max": 3732.2001,
+          "std": 128.51625293353007
+        },
+        "event_hash_ms": {
+          "n": 4906,
+          "mean": 61.53913952303302,
+          "median": 36.68405,
+          "p95": 125.89179999999999,
+          "min": 1.3631,
+          "max": 4861.2838,
+          "std": 177.68686975488527
+        },
+        "event_types": {
+          "modified": 2830,
+          "integrity": 2076
+        },
+        "events_with_error": 0,
+        "value": "1000",
+        "event_based": {
+          "covered_rate": 0.156,
+          "expected_type_observed_rate": 0.1472,
+          "eventually_alerted_rate": 0.8342
+        },
+        "sequences": {
+          "n_sequences": 0
+        }
+      },
+      "burst_rename_200": {
+        "classification": {
+          "TP": 999,
+          "FN": 1,
+          "FP": 0,
+          "TN": 0,
+          "n_trials": 1000,
+          "precision": 1.0,
+          "recall": 0.999,
+          "f1": 0.9994997498749374,
+          "fpr": null,
+          "fnr": 0.001
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 0.999,
+            "sd": 0.0022360679774997916,
+            "ci95": 0.002776000000000002
+          },
+          "precision": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "fpr": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 1384.6377699999998,
+            "sd": 329.6141014050041,
+            "ci95": 409.2043509890912
+          }
+        },
+        "latency_ms": {
+          "n": 999,
+          "mean": 1402.5570190190188,
+          "median": 1483.9743999999998,
+          "p95": 2361.67046,
+          "min": 0.0,
+          "max": 3274.6718,
+          "std": 606.2949221604849
+        },
+        "latency_from_start_ms": {
+          "n": 999,
+          "mean": 1410.47492992993,
+          "median": 1492.5318,
+          "p95": 2381.8445500000003,
+          "min": 0.0,
+          "max": 3300.3964,
+          "std": 609.0045482091651
+        },
+        "op_duration_ms": {
+          "n": 1000,
+          "mean": 7.909992999999999,
+          "median": 0.0,
+          "p95": 46.91051999999999,
+          "min": 0.0,
+          "max": 379.4948,
+          "std": 24.006403891084833
+        },
+        "reliability": {
+          "n_positive": 1000,
+          "event_recorded_rate": 0.999,
+          "type_correct_rate": 0.999,
+          "mean_events_per_trial": 2.045,
+          "mean_alerts_per_detected_trial": 1.022022022022022,
+          "duplicate_alert_rate": 0.022
+        },
+        "late_alerts": 0,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 6.740872800000034,
+            "sd": 0.3682800272763328,
+            "ci95": 0.4572067423738221
+          },
+          "verify_all_time_s": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.034774,
+            "sd": 0.04180140265589182,
+            "ci95": 0.05189497588642365
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.53277698,
+            "sd": 0.25543492892789155,
+            "ci95": 0.31711350899836116
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 409.0,
+            "sd": 7.54983443527075,
+            "ci95": 9.37285476255767
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 204.2,
+            "sd": 7.52994023880668,
+            "ci95": 9.348156815116015
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 2.6375,
+            "sd": 0.4426868867354216,
+            "ci95": 0.5495802497702222
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 7726.094999999999,
+            "sd": 1.0989085494255053,
+            "ci95": 1.3642564375954842
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 200.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 97.5,
+              "sd": 5.5986605540968455,
+              "ci95": 6.950540795074868
+            },
+            "cpu_percent_max": 100.3,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.915625,
+              "sd": 0.23204571714157968,
+              "ci95": 0.28807662256550776
+            },
+            "rss_mb_max": 24.26171875,
+            "n_samples": 5
+          },
+          "ops": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 76.09890109890111,
+              "sd": 12.431354547861416,
+              "ci95": 15.433090841651989
+            },
+            "cpu_percent_max": 159.2,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 24.357432411338664,
+              "sd": 0.20171887908552422,
+              "ci95": 0.2504269163442585
+            },
+            "rss_mb_max": 25.921875,
+            "n_samples": 55
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 6.811048905958434,
+              "sd": 2.2211714282584603,
+              "ci95": 2.757506456373402
+            },
+            "cpu_percent_max": 150.4,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 24.604489957106004,
+              "sd": 0.07193074539130992,
+              "ci95": 0.0892994985910687
+            },
+            "rss_mb_max": 26.23828125,
+            "n_samples": 529
+          }
+        },
+        "event_processing_ms": {
+          "n": 2045,
+          "mean": 7.9587774572127135,
+          "median": 0.9893000000000001,
+          "p95": 29.241279999999996,
+          "min": 0.0902,
+          "max": 958.8548,
+          "std": 38.84415241051624
+        },
+        "event_hash_ms": {
+          "n": 960,
+          "mean": 11.420293020833332,
+          "median": 5.4473,
+          "p95": 35.04217499999998,
+          "min": 0.8241,
+          "max": 819.9412,
+          "std": 31.282870919935238
+        },
+        "event_types": {
+          "renamed": 999,
+          "attrib": 960,
+          "missing": 86
+        },
+        "events_with_error": 0,
+        "value": "200 renames",
+        "event_based": {
+          "covered_rate": 0.999,
+          "expected_type_observed_rate": 0.999,
+          "eventually_alerted_rate": 0.999
+        },
+        "sequences": {
+          "n_sequences": 0
+        }
+      }
+    }
+  },
+  "V5": {
+    "meta": {
+      "experiment": "V5",
+      "description": "Final: large files (4 MB, 32 MB)",
+      "repetitions": 5,
+      "detection_deadline_s": 5.0,
+      "observer": "auto",
+      "engine": "v2",
+      "v2_settings": {
+        "correlation_window_s": 1.0,
+        "hash_workers": 2,
+        "sweep_interval_s": 30.0,
+        "startup_check": true
+      }
+    },
+    "conditions": {
+      "size_4MB": {
+        "classification": {
+          "TP": 55,
+          "FN": 5,
+          "FP": 0,
+          "TN": 0,
+          "n_trials": 60,
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "f1": 0.9565217391304348,
+          "fpr": null,
+          "fnr": 0.08333333333333333
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 0.9166666666666666,
+            "sd": 0.18633899812498245,
+            "ci95": 0.23133333333333328
+          },
+          "precision": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "fpr": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 1218.90416,
+            "sd": 496.34511337811915,
+            "ci95": 616.1950569491522
+          }
+        },
+        "latency_ms": {
+          "n": 55,
+          "mean": 1725.1639490909085,
+          "median": 1080.1772999999998,
+          "p95": 4799.85467,
+          "min": 255.21929999999998,
+          "max": 4895.3162,
+          "std": 1356.4532290001177
+        },
+        "latency_from_start_ms": {
+          "n": 55,
+          "mean": 1726.8136290909092,
+          "median": 1088.1756,
+          "p95": 4799.85467,
+          "min": 255.21929999999998,
+          "max": 4961.5216,
+          "std": 1359.1235822053502
+        },
+        "op_duration_ms": {
+          "n": 60,
+          "mean": 1.5122066666666667,
+          "median": 0.0,
+          "p95": 6.148704999999996,
+          "min": 0.0,
+          "max": 66.2054,
+          "std": 8.647374912475113
+        },
+        "reliability": {
+          "n_positive": 60,
+          "event_recorded_rate": 1.0,
+          "type_correct_rate": 1.0,
+          "mean_events_per_trial": 1.25,
+          "mean_alerts_per_detected_trial": 1.0,
+          "duplicate_alert_rate": 0.0
+        },
+        "late_alerts": 5,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 4.538880280000012,
+            "sd": 0.7546012004173361,
+            "ci95": 0.936810934836046
+          },
+          "verify_all_time_s": {
+            "n": 5,
+            "mean": 0.9743713600000774,
+            "sd": 1.7553231739306856,
+            "ci95": 2.1791721807491613
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.014735999999999999,
+            "sd": 0.0069358432436150115,
+            "ci95": 0.00861060622396802
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.29360026,
+            "sd": 0.15387327954870197,
+            "ci95": 0.19102828193300614
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 15.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 12.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 1.303125,
+            "sd": 1.5420774720121877,
+            "ci95": 1.9144351179754038
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 3758216.2,
+            "sd": 3176.3983614614194,
+            "ci95": 3943.387204746877
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 12.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 60.239999999999995,
+              "sd": 35.183561502497156,
+              "ci95": 43.679158108663216
+            },
+            "cpu_percent_max": 87.5,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.659375,
+              "sd": 0.2523600759037694,
+              "ci95": 0.313296186769854
+            },
+            "rss_mb_max": 24.10546875,
+            "n_samples": 5
+          },
+          "ops": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 1.15,
+              "sd": 1.691892431568863,
+              "ci95": 2.1004251379185117
+            },
+            "cpu_percent_max": 12.5,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.670479910714285,
+              "sd": 0.13103980906925042,
+              "ci95": 0.16268132884894523
+            },
+            "rss_mb_max": 25.36328125,
+            "n_samples": 33
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 5.03675,
+              "sd": 5.485296653326964,
+              "ci95": 6.809803486681828
+            },
+            "cpu_percent_max": 189.9,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.670445963541663,
+              "sd": 0.09068583963832719,
+              "ci95": 0.11258329056591479
+            },
+            "rss_mb_max": 25.14453125,
+            "n_samples": 76
+          }
+        },
+        "event_processing_ms": {
+          "n": 75,
+          "mean": 87.601928,
+          "median": 8.9979,
+          "p95": 70.60681,
+          "min": 0.175,
+          "max": 3011.8029,
+          "std": 391.71129527073566
+        },
+        "event_hash_ms": {
+          "n": 45,
+          "mean": 145.11714222222224,
+          "median": 27.494999999999997,
+          "p95": 954.8988999999968,
+          "min": 3.4061,
+          "max": 3010.8552,
+          "std": 499.37005277469717
+        },
+        "event_types": {
+          "modified": 30,
+          "deleted": 30,
+          "replaced": 15
+        },
+        "events_with_error": 0,
+        "value": 4194304,
+        "event_based": {
+          "covered_rate": 0.9166666666666666,
+          "expected_type_observed_rate": 0.9166666666666666,
+          "eventually_alerted_rate": 1.0
+        },
+        "sequences": {
+          "n_sequences": 0
+        }
+      },
+      "size_32MB": {
+        "classification": {
+          "TP": 50,
+          "FN": 10,
+          "FP": 0,
+          "TN": 0,
+          "n_trials": 60,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091,
+          "fpr": null,
+          "fnr": 0.16666666666666666
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 0.8333333333333334,
+            "sd": 0.18633899812498245,
+            "ci95": 0.23133333333333328
+          },
+          "precision": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "fpr": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 737.3610899999999,
+            "sd": 380.1305900745071,
+            "ci95": 471.91880062015287
+          }
+        },
+        "latency_ms": {
+          "n": 50,
+          "mean": 771.8893939999999,
+          "median": 674.89275,
+          "p95": 1513.724945,
+          "min": 24.826500000000003,
+          "max": 2506.0256,
+          "std": 517.0574401905891
+        },
+        "latency_from_start_ms": {
+          "n": 50,
+          "mean": 778.0530919999999,
+          "median": 691.0029999999999,
+          "p95": 1519.89044,
+          "min": 24.826500000000003,
+          "max": 2506.0256,
+          "std": 517.5704134906317
+        },
+        "op_duration_ms": {
+          "n": 60,
+          "mean": 5.572265,
+          "median": 0.0,
+          "p95": 26.906589999999973,
+          "min": 0.0,
+          "max": 111.0276,
+          "std": 17.452740120124936
+        },
+        "reliability": {
+          "n_positive": 60,
+          "event_recorded_rate": 0.9333333333333333,
+          "type_correct_rate": 0.9333333333333333,
+          "mean_events_per_trial": 1.3666666666666667,
+          "mean_alerts_per_detected_trial": 1.04,
+          "duplicate_alert_rate": 0.03333333333333333
+        },
+        "late_alerts": 7,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 51.83549571999974,
+            "sd": 12.019702044788636,
+            "ci95": 14.922038691167824
+          },
+          "verify_all_time_s": {
+            "n": 5,
+            "mean": 2.4802563800001733,
+            "sd": 2.0715540010636384,
+            "ci95": 2.5717616659322697
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.015655399999999996,
+            "sd": 0.009106579615860174,
+            "ci95": 0.0113054993264981
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.20714284,
+            "sd": 0.43562093287718967,
+            "ci95": 0.5408081157797414
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 16.4,
+            "sd": 1.140175425099138,
+            "ci95": 1.4154878169733571
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 11.6,
+            "sd": 0.8944271909999159,
+            "ci95": 1.1103999999999998
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 3.95,
+            "sd": 3.45024979281392,
+            "ci95": 4.28336415584322
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 30142165.65,
+            "sd": 25902.38035537244,
+            "ci95": 32156.897102436433
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 12.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 91.5,
+              "sd": 19.12027719464339,
+              "ci95": 23.737153801414355
+            },
+            "cpu_percent_max": 100.4,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 25.12734375,
+              "sd": 0.5302912419317627,
+              "ci95": 0.6583379854348419
+            },
+            "rss_mb_max": 25.69140625,
+            "n_samples": 5
+          },
+          "ops": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 75.20333333333333,
+              "sd": 15.795269872566982,
+              "ci95": 19.60927378212949
+            },
+            "cpu_percent_max": 157.7,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 24.691764322916665,
+              "sd": 0.3787323927554906,
+              "ci95": 0.4701829876678428
+            },
+            "rss_mb_max": 26.5703125,
+            "n_samples": 41
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 33.771405263157895,
+              "sd": 54.17364936266117,
+              "ci95": 67.25468641561527
+            },
+            "cpu_percent_max": 146.2,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 24.093537143640354,
+              "sd": 0.5637137012186962,
+              "ci95": 0.6998307968851755
+            },
+            "rss_mb_max": 26.76953125,
+            "n_samples": 95
+          }
+        },
+        "event_processing_ms": {
+          "n": 82,
+          "mean": 76.1259036585366,
+          "median": 3.7952500000000002,
+          "p95": 250.34046000000012,
+          "min": 0.1118,
+          "max": 1138.2637,
+          "std": 182.48626491765253
+        },
+        "event_hash_ms": {
+          "n": 50,
+          "mean": 152.63469999999998,
+          "median": 90.00399999999999,
+          "p95": 668.2106099999979,
+          "min": 1.986,
+          "max": 1137.7739,
+          "std": 248.2802122273048
+        },
+        "event_types": {
+          "modified": 30,
+          "deleted": 26,
+          "replaced": 13,
+          "integrity": 7,
+          "missing": 6
+        },
+        "events_with_error": 0,
+        "value": 33554432,
+        "event_based": {
+          "covered_rate": 0.8333333333333334,
+          "expected_type_observed_rate": 0.8166666666666667,
+          "eventually_alerted_rate": 0.9333333333333333
+        },
+        "sequences": {
+          "n_sequences": 0
+        }
+      }
+    }
+  },
+  "V6": {
+    "meta": {
+      "experiment": "V6",
+      "description": "Final: tampering while the monitor is stopped (startup check)",
+      "repetitions": 5,
+      "detection_deadline_s": 5.0,
+      "observer": "auto",
+      "engine": "v2",
+      "v2_settings": {
+        "correlation_window_s": 1.0,
+        "hash_workers": 2,
+        "sweep_interval_s": 30.0,
+        "startup_check": true
+      }
+    },
+    "conditions": {
+      "offline_tamper": {
+        "classification": {
+          "TP": 64,
+          "FN": 11,
+          "FP": 0,
+          "TN": 25,
+          "n_trials": 100,
+          "precision": 1.0,
+          "recall": 0.8533333333333334,
+          "f1": 0.9208633093525179,
+          "fpr": 0.0,
+          "fnr": 0.14666666666666667
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 0.8533333333333333,
+            "sd": 0.3279566366999692,
+            "ci95": 0.4071466666666667
+          },
+          "precision": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "fpr": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 1861.39103,
+            "sd": 214.7656892383815,
+            "ci95": 266.6240737423212
+          }
+        },
+        "latency_ms": {
+          "n": 64,
+          "mean": 1870.6100296875002,
+          "median": 1897.2777999999998,
+          "p95": 2122.0233,
+          "min": 1398.4117,
+          "max": 2148.2257,
+          "std": 214.42363706306404
+        },
+        "latency_from_start_ms": {
+          "n": 64,
+          "mean": 1873.8740203125,
+          "median": 1897.2777999999998,
+          "p95": 2130.500265,
+          "min": 1398.4117,
+          "max": 2148.2257,
+          "std": 216.64812940075169
+        },
+        "op_duration_ms": {
+          "n": 75,
+          "mean": 3.703444,
+          "median": 0.0,
+          "p95": 10.5326099999999,
+          "min": 0.0,
+          "max": 120.4624,
+          "std": 17.359757863069095
+        },
+        "reliability": {
+          "n_positive": 75,
+          "event_recorded_rate": 1.0,
+          "type_correct_rate": 0.0,
+          "mean_events_per_trial": 1.0,
+          "mean_alerts_per_detected_trial": 1.0,
+          "duplicate_alert_rate": 0.0
+        },
+        "late_alerts": 11,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 3.263138220000292,
+            "sd": 0.8036180669835093,
+            "ci95": 0.9976636562009132
+          },
+          "verify_all_time_s": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.0219364,
+            "sd": 0.012924244805790394,
+            "ci95": 0.016044996816684434
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.56745904,
+            "sd": 0.16491331227051678,
+            "ci95": 0.20473409550582305
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 15.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 15.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 0.046875,
+            "sd": 0.04419417382415922,
+            "ci95": 0.05486551740392138
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 30045.15,
+            "sd": 64.24203257992451,
+            "ci95": 79.75423119348669
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 20.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 4,
+              "mean": 46.5,
+              "sd": 40.812579760003736,
+              "ci95": 64.93281439816595
+            },
+            "cpu_percent_max": 86.0,
+            "rss_mb_mean": {
+              "n": 4,
+              "mean": 23.7294921875,
+              "sd": 0.45585982130083835,
+              "ci95": 0.7252729756896338
+            },
+            "rss_mb_max": 24.41015625,
+            "n_samples": 4
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 0.006666666666666666,
+              "sd": 0.014907119849998596,
+              "ci95": 0.01850666666666666
+            },
+            "cpu_percent_max": 0.3,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 23.51875,
+              "sd": 0.04237876204723599,
+              "ci95": 0.05261174732919682
+            },
+            "rss_mb_max": 23.55078125,
+            "n_samples": 119
+          }
+        },
+        "event_processing_ms": {
+          "n": 75,
+          "mean": 0.8844813333333331,
+          "median": 0.3054,
+          "p95": 3.6095299999999986,
+          "min": 0.1696,
+          "max": 13.9834,
+          "std": 2.0967276436888524
+        },
+        "event_hash_ms": {
+          "n": 25,
+          "mean": 254.83475600000003,
+          "median": 28.0859,
+          "p95": 62.77369999999999,
+          "min": 19.4634,
+          "max": 5580.058400000001,
+          "std": 1109.4985991585
+        },
+        "event_types": {
+          "missing": 50,
+          "integrity": 25
+        },
+        "events_with_error": 0,
+        "value": "changes while monitor stopped",
+        "event_based": {
+          "covered_rate": 0.8533333333333334,
+          "expected_type_observed_rate": 0.0,
+          "eventually_alerted_rate": 1.0
+        },
+        "sequences": {
+          "n_sequences": 0
+        }
+      }
+    }
+  },
+  "V7": {
+    "meta": {
+      "experiment": "V7",
+      "description": "Final: resources, 2000 idle canaries and 30 ops/s load",
+      "repetitions": 5,
+      "detection_deadline_s": 5.0,
+      "observer": "auto",
+      "engine": "v2",
+      "v2_settings": {
+        "correlation_window_s": 1.0,
+        "hash_workers": 2,
+        "sweep_interval_s": 30.0,
+        "startup_check": true
+      }
+    },
+    "conditions": {
+      "idle_2000": {
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 85.77860457999995,
+            "sd": 8.68286119326057,
+            "ci95": 10.779467759939156
+          },
+          "verify_all_time_s": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.027937,
+            "sd": 0.016873083639335165,
+            "ci95": 0.020947341786615614
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.4189885000000002,
+            "sd": 0.546210268602802,
+            "ci95": 0.6781008989434986
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 9.915625,
+            "sd": 4.820883525739862,
+            "ci95": 5.984957882370601
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 7726.1675000000005,
+            "sd": 0.9318904844452839,
+            "ci95": 1.156909365390861
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 2000.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 77.00496263736264,
+              "sd": 19.400808384264042,
+              "ci95": 24.08542343821568
+            },
+            "cpu_percent_max": 112.5,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 27.157853766025642,
+              "sd": 0.10750621802436268,
+              "ci95": 0.13346520062834666
+            },
+            "rss_mb_max": 28.02734375,
+            "n_samples": 258
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 32.96217391304348,
+              "sd": 46.680471218644605,
+              "ci95": 57.95216845234286
+            },
+            "cpu_percent_max": 100.3,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 27.051341711956525,
+              "sd": 0.08524714758520374,
+              "ci95": 0.10583134505647998
+            },
+            "rss_mb_max": 27.82421875,
+            "n_samples": 66
+          }
+        },
+        "value": "2000"
+      },
+      "load_8KB_30ops_s": {
+        "classification": {
+          "TP": 1452,
+          "FN": 48,
+          "FP": 0,
+          "TN": 0,
+          "n_trials": 1500,
+          "precision": 1.0,
+          "recall": 0.968,
+          "f1": 0.983739837398374,
+          "fpr": null,
+          "fnr": 0.032
+        },
+        "per_rep": {
+          "recall": {
+            "n": 5,
+            "mean": 0.968,
+            "sd": 0.0540370243444252,
+            "ci95": 0.06708507124539707
+          },
+          "precision": {
+            "n": 5,
+            "mean": 1.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "fpr": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "median_latency_ms": {
+            "n": 5,
+            "mean": 765.67009,
+            "sd": 170.10652442728863,
+            "ci95": 211.18128633019055
+          }
+        },
+        "latency_ms": {
+          "n": 1452,
+          "mean": 905.741930509642,
+          "median": 724.2566,
+          "p95": 2499.4029150000006,
+          "min": 29.8016,
+          "max": 4539.761,
+          "std": 666.153525514265
+        },
+        "latency_from_start_ms": {
+          "n": 1452,
+          "mean": 914.8705495179063,
+          "median": 727.49935,
+          "p95": 2511.8527850000005,
+          "min": 29.8016,
+          "max": 9067.3565,
+          "std": 700.3348490142489
+        },
+        "op_duration_ms": {
+          "n": 1500,
+          "mean": 8.903106333333334,
+          "median": 0.0,
+          "p95": 15.598534999999984,
+          "min": 0.0,
+          "max": 8884.8387,
+          "std": 230.93827868984982
+        },
+        "reliability": {
+          "n_positive": 1500,
+          "event_recorded_rate": 1.0,
+          "type_correct_rate": 1.0,
+          "mean_events_per_trial": 1.0226666666666666,
+          "mean_alerts_per_detected_trial": 1.006198347107438,
+          "duplicate_alert_rate": 0.006
+        },
+        "late_alerts": 49,
+        "runs": {
+          "generation_time_s": {
+            "n": 5,
+            "mean": 12.582459720000042,
+            "sd": 1.9685212152274483,
+            "ci95": 2.4438500745319622
+          },
+          "verify_all_time_s": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "ci95": null
+          },
+          "monitor_startup_s": {
+            "n": 5,
+            "mean": 0.0242518,
+            "sd": 0.007952560134950253,
+            "ci95": 0.009872824599592914
+          },
+          "monitor_ready_after_spawn_s": {
+            "n": 5,
+            "mean": 1.1691582,
+            "sd": 0.3322538608259128,
+            "ci95": 0.4124815197631086
+          },
+          "n_events": {
+            "n": 5,
+            "mean": 306.8,
+            "sd": 6.099180272790762,
+            "ci95": 7.571918478166546
+          },
+          "n_alerts": {
+            "n": 5,
+            "mean": 301.8,
+            "sd": 1.3038404810405297,
+            "ci95": 1.6186722460090552
+          },
+          "n_spurious_alerts": {
+            "n": 5,
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "monitor_cpu_seconds": {
+            "n": 5,
+            "mean": 11.46875,
+            "sd": 11.647816570472553,
+            "ci95": 14.460355912697134
+          },
+          "mean_canary_bytes": {
+            "n": 5,
+            "mean": 7726.539333333332,
+            "sd": 1.0668369655720809,
+            "ci95": 1.324440690635656
+          },
+          "n_canaries": {
+            "n": 5,
+            "mean": 300.0,
+            "sd": 0.0,
+            "ci95": 0.0
+          },
+          "n_reps": 5,
+          "monitor_nonzero_exit": 0
+        },
+        "resources": {
+          "idle": {
+            "cpu_percent_mean": {
+              "n": 4,
+              "mean": 68.44052083333334,
+              "sd": 28.333695801143488,
+              "ci95": 45.078910019619286
+            },
+            "cpu_percent_max": 100.4,
+            "rss_mb_mean": {
+              "n": 4,
+              "mean": 24.287137858072917,
+              "sd": 0.4353593841088949,
+              "ci95": 0.6926567801172517
+            },
+            "rss_mb_max": 24.98046875,
+            "n_samples": 33
+          },
+          "ops": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 12.325289723693073,
+              "sd": 3.4322640313887924,
+              "ci95": 4.2610354635947925
+            },
+            "cpu_percent_max": 139.3,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 24.24154978347076,
+              "sd": 0.04296857293071254,
+              "ci95": 0.05334397686291682
+            },
+            "rss_mb_max": 25.97265625,
+            "n_samples": 631
+          },
+          "settle": {
+            "cpu_percent_mean": {
+              "n": 5,
+              "mean": 1.2841666666666667,
+              "sd": 1.205630598022831,
+              "ci95": 1.4967481193722758
+            },
+            "cpu_percent_max": 75.0,
+            "rss_mb_mean": {
+              "n": 5,
+              "mean": 24.52783203125,
+              "sd": 0.08385368647151585,
+              "ci95": 0.10410141193703933
+            },
+            "rss_mb_max": 24.6328125,
+            "n_samples": 97
+          }
+        },
+        "event_processing_ms": {
+          "n": 1534,
+          "mean": 46.213610169491524,
+          "median": 30.56795,
+          "p95": 66.75624499999996,
+          "min": 0.2827,
+          "max": 6002.5039,
+          "std": 209.12712544166644
+        },
+        "event_hash_ms": {
+          "n": 1534,
+          "mean": 46.290138331160364,
+          "median": 30.3642,
+          "p95": 66.20267999999996,
+          "min": 0.7052999999999999,
+          "max": 6002.0572,
+          "std": 209.02102736472003
+        },
+        "event_types": {
+          "modified": 1500,
+          "integrity": 34
+        },
+        "events_with_error": 0,
+        "value": "300 appends @30/s, 8KB",
+        "event_based": {
+          "covered_rate": 0.968,
+          "expected_type_observed_rate": 0.9673333333333334,
+          "eventually_alerted_rate": 1.0
+        },
+        "sequences": {
+          "n_sequences": 0
+        }
+      }
+    }
+  },
+  "_system": {
+    "collected_at": "2026-11-30T18:03:20.732761+00:00",
+    "craion_version": "1.0.1",
+    "python": "3.12.8",
+    "implementation": "CPython",
+    "os": "Windows",
+    "os_release": "10",
+    "platform": "Windows-10-10.0.17763-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_logical": 2,
+    "cpu_physical": 2,
+    "cpu_freq_mhz": 3110.0,
+    "ram_total_gb": 6.0,
+    "filesystem_note": "see docs/methodology.md; filesystem type not auto-detected",
+    "packages": {
+      "watchdog": "7.1.1",
+      "reportlab": "5.1.2",
+      "python-docx": "1.2.0",
+      "openpyxl": "3.1.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "PyYAML": "6.0.4",
+      "pytest": "9.2.0"
+    },
+    "pid": 5680
+  }
+}

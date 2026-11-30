@@ -1,0 +1,64 @@
+file_format,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+docx,append,5,1,1.0,1.0,,1.0,1.0,1.0,949.2768,1911.36026,modified
+docx,attr_toggle,10,0,0.0,,0.0,0.0,1.0,,,,attrib
+docx,copy_out,10,0,0.0,,0.0,0.0,0.0,,,,
+docx,delete,5,1,1.0,1.0,,1.0,1.0,1.0,774.2098,2820.0704599999995,deleted
+docx,delete_recreate,5,1,1.0,1.0,,1.2,3.0,1.0,900.8759,1886.8616199999997,deleted; modified; replaced
+docx,move,5,1,0.8,0.8,,1.0,3.0,1.0,1265.60695,1823.92993,attrib; deleted; moved
+docx,open_rw_no_write,10,0,0.0,,0.0,0.0,0.0,,,,
+docx,overwrite_prefix,5,1,1.0,1.0,,1.0,1.0,1.0,841.5753,1138.85836,modified
+docx,read_full,10,0,0.0,,0.0,0.0,0.0,,,,
+docx,rename,5,1,1.0,1.0,,1.0,2.0,1.0,571.3049,3726.793219999999,attrib; renamed
+docx,replace_atomic,5,1,1.0,1.0,,1.0,2.0,1.0,912.6531,990.15248,deleted; replaced
+docx,save_identical,10,0,1.0,,1.0,1.0,2.0,,,,deleted; replaced
+docx,stat_only,10,0,0.0,,0.0,0.0,0.0,,,,
+docx,touch_mtime,10,0,0.0,,0.0,0.0,1.0,,,,attrib; modified
+docx,truncate,5,1,1.0,1.0,,1.4,1.4,1.0,491.5215,707.4725999999999,modified
+pdf,append,5,1,1.0,1.0,,1.0,1.0,1.0,405.4187,607.7107199999999,modified
+pdf,attr_toggle,10,0,0.0,,0.0,0.0,1.1,,,,attrib
+pdf,copy_out,10,0,0.0,,0.0,0.0,0.0,,,,
+pdf,delete,5,1,1.0,1.0,,1.0,1.0,1.0,893.9717,1045.88674,deleted
+pdf,delete_recreate,5,1,0.8,0.8,,1.2,3.0,1.0,338.30805,1767.9335349999997,deleted; modified; replaced
+pdf,move,5,1,1.0,1.0,,1.0,3.0,1.0,539.095,997.2792599999999,attrib; deleted; moved
+pdf,open_rw_no_write,10,0,0.0,,0.0,0.0,0.0,,,,
+pdf,overwrite_prefix,5,1,1.0,1.0,,1.0,1.0,1.0,662.5439,1386.8608199999996,modified
+pdf,read_full,10,0,0.0,,0.0,0.0,0.0,,,,
+pdf,rename,5,1,1.0,1.0,,1.0,2.0,1.0,603.0865,1197.4279,attrib; renamed
+pdf,replace_atomic,5,1,1.0,1.0,,1.0,2.0,1.0,1085.8654000000001,3085.77274,deleted; replaced
+pdf,save_identical,10,0,0.9,,0.9,1.0,2.0,,,,deleted; replaced
+pdf,stat_only,10,0,0.0,,0.0,0.0,0.0,,,,
+pdf,touch_mtime,10,0,0.0,,0.0,0.0,1.0,,,,attrib; modified
+pdf,truncate,5,1,1.0,1.0,,1.0,1.0,1.0,867.2104,1132.87474,modified
+txt,append,5,1,1.0,1.0,,1.0,1.0,1.0,733.0174000000001,843.1102199999999,modified
+txt,attr_toggle,10,0,0.0,,0.0,0.0,1.1,,,,attrib
+txt,copy_out,10,0,0.0,,0.0,0.0,0.0,,,,
+txt,decoy_create,15,0,0.0,,0.0,0.0,0.0,,,,
+txt,decoy_delete,15,0,0.0,,0.0,0.0,0.0,,,,
+txt,decoy_modify,15,0,0.0,,0.0,0.0,0.0,,,,
+txt,delete,5,1,1.0,1.0,,1.0,1.0,1.0,694.5851,950.51124,deleted
+txt,delete_recreate,5,1,0.8,0.8,,1.0,3.0,1.0,183.3839,632.3679649999998,deleted; modified; replaced
+txt,move,5,1,1.0,1.0,,1.0,3.0,1.0,533.9606,1475.04966,attrib; deleted; moved
+txt,open_rw_no_write,10,0,0.0,,0.0,0.0,0.0,,,,
+txt,overwrite_prefix,5,1,0.8,0.8,,1.0,1.0,1.0,1056.33305,1228.420975,modified
+txt,read_full,10,0,0.0,,0.0,0.0,0.0,,,,
+txt,rename,5,1,1.0,1.0,,1.0,2.0,1.0,475.4643,696.92734,attrib; renamed
+txt,replace_atomic,5,1,0.8,0.8,,1.0,2.0,1.0,492.9586,792.786485,deleted; replaced
+txt,save_identical,10,0,1.0,,1.0,1.0,2.0,,,,deleted; replaced
+txt,stat_only,10,0,0.0,,0.0,0.0,0.0,,,,
+txt,touch_mtime,10,0,0.0,,0.0,0.0,1.0,,,,attrib; modified
+txt,truncate,5,1,0.8,0.8,,1.0,1.0,1.0,1583.42635,4185.59733,modified
+xlsx,append,5,1,1.0,1.0,,1.0,1.0,1.0,920.6519,2834.20374,modified
+xlsx,attr_toggle,10,0,0.0,,0.0,0.0,1.1,,,,attrib
+xlsx,copy_out,10,0,0.0,,0.0,0.0,0.0,,,,
+xlsx,delete,5,1,1.0,1.0,,1.0,1.0,1.0,522.9742,941.63536,deleted
+xlsx,delete_recreate,5,1,1.0,1.0,,1.0,3.0,1.0,658.4335,1306.01102,deleted; modified; replaced
+xlsx,move,5,1,1.0,1.0,,1.0,3.0,1.0,531.1893,713.46924,attrib; deleted; moved
+xlsx,open_rw_no_write,10,0,0.0,,0.0,0.0,0.0,,,,
+xlsx,overwrite_prefix,5,1,1.0,1.0,,1.0,1.0,1.0,812.8284,1205.1788999999999,modified
+xlsx,read_full,10,0,0.0,,0.0,0.0,0.0,,,,
+xlsx,rename,5,1,0.8,0.8,,1.0,2.0,1.0,860.9531999999999,1287.706275,attrib; renamed
+xlsx,replace_atomic,5,1,0.6,0.6,,1.0,2.0,1.0,739.1981,1087.35311,deleted; replaced
+xlsx,save_identical,10,0,1.0,,1.0,1.0,2.0,,,,deleted; replaced
+xlsx,stat_only,10,0,0.0,,0.0,0.0,0.0,,,,
+xlsx,touch_mtime,10,0,0.0,,0.0,0.0,1.0,,,,attrib; modified
+xlsx,truncate,5,1,1.0,1.0,,1.0,1.0,1.0,486.876,1083.40438,modified
