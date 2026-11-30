@@ -1,0 +1,5 @@
+file_format,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+docx,120,1,0.975,0.975,,1.3833333333333333,1.3833333333333333,0.875,602.3143,1276.8376999999998,deleted; modified; renamed; replaced
+pdf,120,1,0.9833333333333333,0.9833333333333333,,1.375,1.375,0.875,516.1538,1246.6525849999994,deleted; modified; renamed; replaced
+txt,120,1,0.975,0.975,,1.375,1.375,0.875,539.3976,1239.4496199999996,deleted; modified; renamed; replaced
+xlsx,120,1,0.9916666666666667,0.9916666666666667,,1.3833333333333333,1.3833333333333333,0.875,596.0699000000001,1189.7306399999998,deleted; modified; renamed; replaced

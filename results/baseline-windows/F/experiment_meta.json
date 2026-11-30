@@ -1,0 +1,143 @@
+{
+  "experiment": "F",
+  "description": "Monitoring reliability (bursts, chained and repeated operations)",
+  "repetitions": 5,
+  "conditions": [
+    {
+      "name": "burst_10",
+      "variable": "burst_size",
+      "value": 10,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 10,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.0,
+      "idle_before_s": 0.0
+    },
+    {
+      "name": "burst_100",
+      "variable": "burst_size",
+      "value": 100,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 100,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.0,
+      "idle_before_s": 0.0
+    },
+    {
+      "name": "burst_500",
+      "variable": "burst_size",
+      "value": 500,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 500,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.0,
+      "idle_before_s": 0.0
+    },
+    {
+      "name": "chained_rename_then_append",
+      "variable": "sequence",
+      "value": "rename->append",
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 10,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 0.0
+    },
+    {
+      "name": "chained_rename_then_delete",
+      "variable": "sequence",
+      "value": "rename->delete",
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 10,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 0.0
+    },
+    {
+      "name": "repeat_append_x5",
+      "variable": "sequence",
+      "value": "append x5 same file",
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 10,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.0,
+      "idle_before_s": 0.0
+    }
+  ],
+  "observer": "auto",
+  "detection_deadline_s": 5.0,
+  "settle_time_s": 3.0,
+  "base_seed": 42,
+  "started_at_unix": 1796051457.5348241,
+  "duration_s": 357.55116057395935,
+  "system": {
+    "collected_at": "2026-11-30T15:16:55.146153+00:00",
+    "craion_version": "1.0.0",
+    "python": "3.12.8",
+    "implementation": "CPython",
+    "os": "Windows",
+    "os_release": "10",
+    "platform": "Windows-10-10.0.17763-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_logical": 2,
+    "cpu_physical": 2,
+    "cpu_freq_mhz": 3110.0,
+    "ram_total_gb": 6.0,
+    "filesystem_note": "see docs/methodology.md; filesystem type not auto-detected",
+    "packages": {
+      "watchdog": "7.1.1",
+      "reportlab": "5.1.2",
+      "python-docx": "1.2.0",
+      "openpyxl": "3.1.5",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "PyYAML": "6.0.4",
+      "pytest": "9.2.0"
+    },
+    "pid": 4680
+  }
+}

@@ -1,0 +1,9 @@
+condition,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+all_formats,append,60,1,0.9666666666666667,0.9666666666666667,,1.0,1.0,1.0,629.1411499999999,1168.0918649999999,modified
+all_formats,delete,60,1,0.95,0.95,,1.0,1.0,1.0,594.5058,1288.3535399999998,deleted
+all_formats,delete_recreate,60,1,1.0,1.0,,3.0,3.0,1.0,517.6974,1222.9653949999997,deleted; modified; replaced
+all_formats,move,60,1,0.9833333333333333,0.9833333333333333,,1.0,1.0,0.0,625.0103,1176.7758599999997,deleted
+all_formats,overwrite_prefix,60,1,1.0,1.0,,1.0,1.0,1.0,569.63975,1287.662765,modified
+all_formats,rename,60,1,0.9666666666666667,0.9666666666666667,,1.0,1.0,1.0,666.0245,1213.569135,renamed
+all_formats,replace_atomic,60,1,0.9833333333333333,0.9833333333333333,,2.0,2.0,1.0,598.3973,1268.6351599999996,deleted; replaced
+all_formats,truncate,60,1,1.0,1.0,,1.0333333333333334,1.0333333333333334,1.0,476.9629,1220.2786849999998,modified

@@ -1,0 +1,14 @@
+{
+  "A_latency_by_format.png": "Detection latency per positive trial by file format (Experiment A). Negative values: the alert was logged before the test operation returned. Symmetric-log y axis.",
+  "A_alerts_per_op.png": "Mean number of alerts raised by one test operation (Experiment A, all formats). Values above the dashed line (1.0) are duplicate alerts.",
+  "A_latency_cdf.png": "Empirical CDF of latency from test-operation start to first alert, by format (Experiment A).",
+  "B_verify_time_vs_size.png": "Mean full-file SHA-256 verification time per canary vs size (Experiment B, mean \u00b1 SD over repetitions).",
+  "B_latency_vs_size.png": "Median and 95th-percentile latency from operation start to first alert vs canary size (Experiment B).",
+  "B_processing_vs_size.png": "Median in-handler processing time per recorded event (dominated by re-hashing) vs size (Experiment B).",
+  "C_time_vs_quantity.png": "Full SHA-256 integrity-scan time and monitor start-up time vs number of canaries (Experiment C, mean \u00b1 SD).",
+  "D_generation_by_category.png": "Mean generation time per canary by content category (Experiment D, mean \u00b1 SD over repetitions). Includes the iterative size-targeting search.",
+  "E_alert_rate_by_op.png": "Share of trials raising at least one alert, per operation (Experiment E, all formats, all repetitions). Orange bars above 0% are false positives.",
+  "F_burst_latency.png": "Detection latency vs number of back-to-back modifications (Experiment F).",
+  "G_cpu.png": "Mean CPU utilisation of the monitor process (% of one logical core) during idle monitoring and sustained modification load (Experiment G, mean \u00b1 SD over repetitions).",
+  "G_rss.png": "Peak resident memory of the monitor process (Experiment G, mean \u00b1 SD over repetitions)."
+}

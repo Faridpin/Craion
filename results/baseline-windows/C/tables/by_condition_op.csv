@@ -1,0 +1,9 @@
+condition,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+qty_10,append,25,1,1.0,1.0,,1.0,1.0,1.0,1061.979,3329.1906399999993,modified
+qty_10,delete,25,1,1.0,1.0,,1.0,1.0,1.0,901.2900000000001,3210.6140199999995,deleted
+qty_100,append,25,1,1.0,1.0,,1.0,1.0,1.0,926.8748,1192.56712,modified
+qty_100,delete,25,1,1.0,1.0,,1.0,1.0,1.0,833.4716,1373.0934599999998,deleted
+qty_1000,append,25,1,1.0,1.0,,1.0,1.0,1.0,592.3267,1214.6686599999991,modified
+qty_1000,delete,25,1,1.0,1.0,,1.0,1.0,1.0,543.4976,1331.0939599999995,deleted
+qty_5000,append,25,1,1.0,1.0,,1.0,1.0,1.0,760.9325,1238.5470399999997,modified
+qty_5000,delete,25,1,1.0,1.0,,1.0,1.0,1.0,680.3616999999999,1106.3341399999995,deleted

@@ -1,0 +1,5 @@
+file_format,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+docx,append,100,1,1.0,1.0,,1.0,1.0,1.0,556.8125500000001,1113.34172,modified
+docx,replace_atomic,100,1,1.0,1.0,,2.0,2.0,1.0,634.1048000000001,1074.433655,deleted; replaced
+txt,append,100,1,1.0,1.0,,1.0,1.0,1.0,453.7007,1086.8963149999997,modified
+txt,replace_atomic,100,1,1.0,1.0,,2.0,2.0,1.0,669.0922,1113.5524299999997,deleted; replaced

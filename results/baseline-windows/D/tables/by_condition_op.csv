@@ -1,0 +1,11 @@
+condition,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+content_contract,append,40,1,1.0,1.0,,1.0,1.0,1.0,461.6648,1011.7967500000001,modified
+content_contract,replace_atomic,40,1,1.0,1.0,,2.0,2.0,1.0,557.9577999999999,949.9539899999996,deleted; replaced
+content_inventory,append,40,1,1.0,1.0,,1.0,1.0,1.0,519.5541499999999,1159.1365199999998,modified
+content_inventory,replace_atomic,40,1,1.0,1.0,,2.0,2.0,1.0,674.3781,1002.6340899999998,deleted; replaced
+content_memo,append,40,1,1.0,1.0,,1.0,1.0,1.0,551.9533,1114.6403549999998,modified
+content_memo,replace_atomic,40,1,1.0,1.0,,2.0,2.0,1.0,732.2203499999999,1119.5214049999997,deleted; replaced
+content_report,append,40,1,1.0,1.0,,1.0,1.0,1.0,478.28315,1122.334135,modified
+content_report,replace_atomic,40,1,1.0,1.0,,2.0,2.0,1.0,657.56835,1210.9636099999998,deleted; replaced
+content_spreadsheet,append,40,1,1.0,1.0,,1.0,1.0,1.0,529.27845,965.4265599999995,modified
+content_spreadsheet,replace_atomic,40,1,1.0,1.0,,2.0,2.0,1.0,652.56545,983.1386699999997,deleted; replaced

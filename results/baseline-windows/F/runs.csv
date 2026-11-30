@@ -1,0 +1,31 @@
+experiment,condition,variable,value,rep,seed,n_canaries,total_canary_bytes,mean_canary_bytes,generation_time_s,verify_all_time_s,monitor_startup_s,monitor_ready_after_spawn_s,n_trials,n_events,n_alerts,n_spurious_alerts,monitor_stats,monitor_cpu_seconds,monitor_returncode
+F,burst_10,burst_size,10,0,42,10,40539,4053.9,0.22779739999987214,,0.015238,0.6912111,10,10,10,0,"{""raw:modified"": 10, ""type:modified"": 10, ""alerts"": 10}",0.0,0
+F,burst_10,burst_size,10,1,1042,10,39741,3974.1,0.2594608999997945,,0.012846,0.8439508,10,10,10,0,"{""raw:modified"": 10, ""type:modified"": 10, ""alerts"": 10}",0.0,0
+F,burst_10,burst_size,10,2,2042,10,40525,4052.5,0.2543703999999707,,0.009553,0.6230312,10,10,10,0,"{""raw:modified"": 10, ""type:modified"": 10, ""alerts"": 10}",0.0,0
+F,burst_10,burst_size,10,3,3042,10,40098,4009.8,0.2634672000003775,,0.018625,0.8132755,10,10,10,0,"{""raw:modified"": 10, ""type:modified"": 10, ""alerts"": 10}",0.0,0
+F,burst_10,burst_size,10,4,4042,10,40930,4093.0,0.25345410000045376,,0.013577,0.7632836,10,10,10,0,"{""raw:modified"": 10, ""type:modified"": 10, ""alerts"": 10}",0.0,0
+F,burst_100,burst_size,100,0,42,100,401642,4016.42,2.968437000000449,,0.013742,1.2322772,100,100,100,0,"{""raw:modified"": 100, ""type:modified"": 100, ""alerts"": 100}",0.0,0
+F,burst_100,burst_size,100,1,1042,100,400763,4007.63,8.995922499999324,,0.044604,1.4084929,100,100,100,0,"{""raw:modified"": 100, ""type:modified"": 100, ""alerts"": 100}",0.0,0
+F,burst_100,burst_size,100,2,2042,100,403484,4034.84,4.996627700000317,,0.025147,0.767363,100,100,100,0,"{""raw:modified"": 100, ""type:modified"": 100, ""alerts"": 100}",0.0,0
+F,burst_100,burst_size,100,3,3042,100,401706,4017.06,5.557313100000101,,0.009623,0.8972671,100,100,100,0,"{""raw:modified"": 100, ""type:modified"": 100, ""alerts"": 100}",0.0,0
+F,burst_100,burst_size,100,4,4042,100,408183,4081.83,5.397508299999572,,0.130152,0.9340618,100,100,100,0,"{""raw:modified"": 100, ""type:modified"": 100, ""alerts"": 100}",0.0,0
+F,burst_500,burst_size,500,0,42,500,2015150,4030.3,21.24751860000015,,0.066222,1.3906729,500,448,448,0,"{""raw:modified"": 448, ""type:modified"": 448, ""alerts"": 448}",0.0,0
+F,burst_500,burst_size,500,1,1042,500,2020078,4040.156,13.96821330000057,,0.013716,0.2574077,500,500,500,0,"{""raw:modified"": 500, ""type:modified"": 500, ""alerts"": 500}",0.0,0
+F,burst_500,burst_size,500,2,2042,500,2011596,4023.192,17.87302869999985,,0.014549,0.5230392,500,500,500,0,"{""raw:modified"": 500, ""type:modified"": 500, ""alerts"": 500}",0.0,0
+F,burst_500,burst_size,500,3,3042,500,2018330,4036.66,17.188160299999254,,0.014945,0.5701798,500,500,500,0,"{""raw:modified"": 500, ""type:modified"": 500, ""alerts"": 500}",0.0,0
+F,burst_500,burst_size,500,4,4042,500,2027107,4054.214,15.631703399999424,,0.023074,0.6724806,500,381,381,0,"{""raw:modified"": 381, ""type:modified"": 381, ""alerts"": 381}",0.0,0
+F,chained_rename_then_append,sequence,rename->append,0,42,10,40539,4053.9,0.2599374000001262,,0.008809,0.3840099,20,10,10,0,"{""raw:moved"": 10, ""type:renamed"": 10, ""alerts"": 10, ""raw:modified"": 10, ""non_canary_events"": 10}",0.0,0
+F,chained_rename_then_append,sequence,rename->append,1,1042,10,39741,3974.1,0.27729360000012093,,0.010288,0.4710287,20,10,10,0,"{""raw:moved"": 10, ""type:renamed"": 10, ""alerts"": 10, ""raw:modified"": 10, ""non_canary_events"": 10}",0.0,0
+F,chained_rename_then_append,sequence,rename->append,2,2042,10,40525,4052.5,0.32596430000012333,,0.022838,0.5806915,20,10,10,0,"{""raw:moved"": 10, ""type:renamed"": 10, ""alerts"": 10, ""raw:modified"": 10, ""non_canary_events"": 10}",0.0,0
+F,chained_rename_then_append,sequence,rename->append,3,3042,10,40098,4009.8,0.3166852000003928,,0.010007,0.7229356,20,10,10,0,"{""raw:moved"": 10, ""type:renamed"": 10, ""alerts"": 10, ""raw:modified"": 10, ""non_canary_events"": 10}",0.0,0
+F,chained_rename_then_append,sequence,rename->append,4,4042,10,40930,4093.0,0.25474769999982527,,0.020629,0.5700721,20,10,10,0,"{""raw:moved"": 10, ""type:renamed"": 10, ""alerts"": 10, ""raw:modified"": 10, ""non_canary_events"": 10}",0.0,0
+F,chained_rename_then_delete,sequence,rename->delete,0,42,10,40539,4053.9,0.1735593000003064,,0.009851,0.6688032,20,10,10,0,"{""raw:moved"": 10, ""type:renamed"": 10, ""alerts"": 10, ""raw:deleted"": 10, ""non_canary_events"": 11, ""raw:attrib"": 1}",0.0,0
+F,chained_rename_then_delete,sequence,rename->delete,1,1042,10,39741,3974.1,0.1894414999997025,,0.016898,0.6017507,20,10,10,0,"{""raw:moved"": 10, ""type:renamed"": 10, ""alerts"": 10, ""raw:deleted"": 10, ""non_canary_events"": 10}",0.0,0
+F,chained_rename_then_delete,sequence,rename->delete,2,2042,10,40525,4052.5,0.1775483000001259,,0.010631,0.6836225,20,10,10,0,"{""raw:moved"": 10, ""type:renamed"": 10, ""alerts"": 10, ""raw:deleted"": 10, ""non_canary_events"": 10}",0.0,0
+F,chained_rename_then_delete,sequence,rename->delete,3,3042,10,40098,4009.8,0.16276169999946433,,0.011476,0.7327425,20,10,10,0,"{""raw:moved"": 10, ""type:renamed"": 10, ""alerts"": 10, ""raw:deleted"": 10, ""non_canary_events"": 11, ""raw:attrib"": 1}",0.0,0
+F,chained_rename_then_delete,sequence,rename->delete,4,4042,10,40930,4093.0,0.1782301000002917,,0.009026,0.7955073,20,10,10,0,"{""raw:moved"": 10, ""type:renamed"": 10, ""alerts"": 10, ""raw:deleted"": 10, ""non_canary_events"": 10}",0.0,0
+F,repeat_append_x5,sequence,append x5 same file,0,42,10,40539,4053.9,0.18358679999982996,,0.011345,0.5550533,50,10,10,0,"{""raw:modified"": 10, ""type:modified"": 10, ""alerts"": 10}",0.0,0
+F,repeat_append_x5,sequence,append x5 same file,1,1042,10,39741,3974.1,0.2077776999994967,,0.010032,0.6017984,50,10,10,0,"{""raw:modified"": 10, ""type:modified"": 10, ""alerts"": 10}",0.0,0
+F,repeat_append_x5,sequence,append x5 same file,2,2042,10,40525,4052.5,0.8186200999998618,,0.014234,0.6489116,50,10,10,0,"{""raw:modified"": 10, ""type:modified"": 10, ""alerts"": 10}",0.0,0
+F,repeat_append_x5,sequence,append x5 same file,3,3042,10,40098,4009.8,0.16871100000025763,,0.015199,0.6999033,50,11,11,0,"{""raw:modified"": 11, ""type:modified"": 11, ""alerts"": 11}",0.0,0
+F,repeat_append_x5,sequence,append x5 same file,4,4042,10,40930,4093.0,0.18669150000005175,,0.005033,0.7585144,50,10,10,0,"{""raw:modified"": 10, ""type:modified"": 10, ""alerts"": 10}",0.0,0

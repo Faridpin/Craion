@@ -1,0 +1,109 @@
+{
+  "experiment": "B",
+  "description": "File size comparison (TXT, 4 KB-16 MB)",
+  "repetitions": 5,
+  "conditions": [
+    {
+      "name": "size_4KB",
+      "variable": "target_size_bytes",
+      "value": 4096,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 16,
+        "target_size_bytes": 4096,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 0.0
+    },
+    {
+      "name": "size_64KB",
+      "variable": "target_size_bytes",
+      "value": 65536,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 16,
+        "target_size_bytes": 65536,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 0.0
+    },
+    {
+      "name": "size_1024KB",
+      "variable": "target_size_bytes",
+      "value": 1048576,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 16,
+        "target_size_bytes": 1048576,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 0.0
+    },
+    {
+      "name": "size_16384KB",
+      "variable": "target_size_bytes",
+      "value": 16777216,
+      "generation": {
+        "formats": [
+          "txt"
+        ],
+        "quantity_per_format": 16,
+        "target_size_bytes": 16777216,
+        "categories": [
+          "report"
+        ]
+      },
+      "inter_op_delay_s": 0.05,
+      "idle_before_s": 0.0
+    }
+  ],
+  "observer": "auto",
+  "detection_deadline_s": 5.0,
+  "settle_time_s": 3.0,
+  "base_seed": 42,
+  "started_at_unix": 1796047626.37051,
+  "duration_s": 421.82292461395264,
+  "system": {
+    "collected_at": "2026-11-30T14:14:08.193434+00:00",
+    "craion_version": "1.0.0",
+    "python": "3.12.8",
+    "implementation": "CPython",
+    "os": "Windows",
+    "os_release": "10",
+    "platform": "Windows-10-10.0.17763-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_logical": 2,
+    "cpu_physical": 2,
+    "cpu_freq_mhz": 3110.0,
+    "ram_total_gb": 6.0,
+    "filesystem_note": "see docs/methodology.md; filesystem type not auto-detected",
+    "packages": {
+      "watchdog": "7.1.1",
+      "reportlab": "5.1.2",
+      "python-docx": "1.2.0",
+      "openpyxl": "3.1.5",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "PyYAML": "6.0.4",
+      "pytest": "9.2.0"
+    },
+    "pid": 4680
+  }
+}
