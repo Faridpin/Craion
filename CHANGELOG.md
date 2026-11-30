@@ -2,6 +2,22 @@
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.0.1] — 2026-11-30 — Windows baseline
+
+### Added
+- Windows baseline datasets (`results/baseline-windows/`), produced in a Windows 10
+  VirtualBox VM, with a Windows report (`reports/windows/`).
+- `craion compare`: generated Linux vs Windows comparison (`reports/platform_comparison.md`).
+- `craion report --findings` option; `docs/platform_findings.md`.
+
+### Fixed
+- Resource sampling now measures the monitor's whole process tree. On Windows a
+  virtual-environment `python.exe` is a launcher, so the PID that was sampled before
+  was the launcher, not the monitor. Windows Experiment G was re-run with the fix;
+  the invalid Windows resource samples for A–F are kept only under an explicit
+  `resources_INVALID_launcher_process_only.csv` name.
+- The cross-directory move test is platform-aware: Windows reports such a move as a deletion.
+
 ## [1.0.0] — 2026-11-24 — Baseline
 
 ### Added

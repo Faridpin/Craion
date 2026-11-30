@@ -104,11 +104,11 @@ are taken after generation.
 
 ### 3.3 Limitations of the research so far
 
-1. **Linux only.** The primary target OS is Windows, which uses
-   ReadDirectoryChangesW. It does not emit `closed_write`, and it reports renames
-   and attribute changes differently. F3 and F4 in particular may differ there.
-   The Windows datasets have to be produced with `experiments/run_baseline.ps1`,
-   preferably in a clean Windows VM, and analysed separately.
+1. **Platform.** The findings above are from Linux. The Windows baseline was run
+   afterwards in a Windows 10 VM, and several results differ substantially:
+   about 500× higher latency, event loss under bursts, cross-folder moves seen
+   as deletions, and fewer false positives. See *Windows findings and platform
+   differences* below and `reports/platform_comparison.md`.
 2. **Synthetic, single-actor workload.** The test operations are not ransomware.
    Recall of 1.0 means "the monitor records these filesystem operations". It does
    not mean that ransomware would be detected, or detected early enough. No claim
@@ -137,9 +137,11 @@ tested in the comparative evaluation, which will use fresh scenarios and seeds.
 | I4 | **Decouple hashing from the observer thread.** Use a bounded worker queue that hashes once per incident. For deletes and renames no hash is needed, so the alert can be emitted first and integrity details attached afterwards. | F5, F6 (16 MB: 14 ms per event; 500-burst p95 139 ms) | Medium | Lower burst and large-file latency; trade-off: one extra record per incident |
 | I5 | **Multi-canary correlation (incident level).** Flag an incident when ≥ *k* distinct canaries change within *t* seconds, as a higher-confidence signal than a single change. | Design hypothesis; not directly tested by the baseline | Medium | Fewer false incidents from single accidental touches; needs a new experiment |
 | I6 | **Sequence-level evaluation unit**, alongside per-operation metrics. | 3.2 | Low | Valid metrics for rapid same-file sequences |
-| I7 | **Optional periodic integrity sweep** as a backstop for missed or overflowed events. | No missed events were observed on Linux, so currently weakly justified | Low | To be justified only if Windows results show event loss |
+| I7 | **Periodic integrity sweep** as a backstop for missed or overflowed events. | Linux: no loss. Windows: 6.8 % of events lost in a 500-operation burst (W2) | Low | Recovers changes whose events were lost. Its cost is the measured scan time: 0.11 s on Linux and 89 s on Windows for 5,000 canaries, so the interval must be chosen per platform |
 | I8 | Optional correlation with authorized Windows event logs (for example Security 4663 object-access auditing) for process attribution. | F9 | High; needs audit policy changes and admin rights, which require your explicit approval | Process and user attribution where auditing is enabled |
 
-My recommendation is to approve **I1–I4 and I6** as the core of v2.0, keep
-I5 as an experimental option, and decide on I7 and I8 after the Windows
-baseline results are available.
+My recommendation, updated with the Windows results: approve **I1–I4, I6 and I7**
+as the core of v2.0, and keep I5 as an experimental option. Note that I4 mainly
+helps on Linux, because on Windows latency is limited by event delivery (W1),
+not by hashing. I8 still needs your separate approval, because it requires
+administrator rights and audit-policy changes.

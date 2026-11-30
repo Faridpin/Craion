@@ -1,6 +1,6 @@
 # CRAION v1.0 — Baseline Experimental Report
 
-*Generated 2026-11-24 17:17 UTC from the datasets in `results/baseline`. All numbers below are computed from recorded measurements; none are estimated or hand-entered.*
+*Generated 2026-11-30 16:44 UTC from the datasets in `results/baseline`. All numbers below are computed from recorded measurements; none are estimated or hand-entered.*
 
 > **Scope.** These are synthetic filesystem experiments on disposable, harmless files. They measure the behaviour of the CRAION monitor; they do **not** establish effectiveness against real ransomware, and no pre-encryption detection claim is made.
 
@@ -394,11 +394,11 @@ are taken after generation.
 
 ### 3.3 Limitations of the research so far
 
-1. **Linux only.** The primary target OS is Windows, which uses
-   ReadDirectoryChangesW. It does not emit `closed_write`, and it reports renames
-   and attribute changes differently. F3 and F4 in particular may differ there.
-   The Windows datasets have to be produced with `experiments/run_baseline.ps1`,
-   preferably in a clean Windows VM, and analysed separately.
+1. **Platform.** The findings above are from Linux. The Windows baseline was run
+   afterwards in a Windows 10 VM, and several results differ substantially:
+   about 500× higher latency, event loss under bursts, cross-folder moves seen
+   as deletions, and fewer false positives. See *Windows findings and platform
+   differences* below and `reports/platform_comparison.md`.
 2. **Synthetic, single-actor workload.** The test operations are not ransomware.
    Recall of 1.0 means "the monitor records these filesystem operations". It does
    not mean that ransomware would be detected, or detected early enough. No claim
@@ -427,9 +427,125 @@ tested in the comparative evaluation, which will use fresh scenarios and seeds.
 | I4 | **Decouple hashing from the observer thread.** Use a bounded worker queue that hashes once per incident. For deletes and renames no hash is needed, so the alert can be emitted first and integrity details attached afterwards. | F5, F6 (16 MB: 14 ms per event; 500-burst p95 139 ms) | Medium | Lower burst and large-file latency; trade-off: one extra record per incident |
 | I5 | **Multi-canary correlation (incident level).** Flag an incident when ≥ *k* distinct canaries change within *t* seconds, as a higher-confidence signal than a single change. | Design hypothesis; not directly tested by the baseline | Medium | Fewer false incidents from single accidental touches; needs a new experiment |
 | I6 | **Sequence-level evaluation unit**, alongside per-operation metrics. | 3.2 | Low | Valid metrics for rapid same-file sequences |
-| I7 | **Optional periodic integrity sweep** as a backstop for missed or overflowed events. | No missed events were observed on Linux, so currently weakly justified | Low | To be justified only if Windows results show event loss |
+| I7 | **Periodic integrity sweep** as a backstop for missed or overflowed events. | Linux: no loss. Windows: 6.8 % of events lost in a 500-operation burst (W2) | Low | Recovers changes whose events were lost. Its cost is the measured scan time: 0.11 s on Linux and 89 s on Windows for 5,000 canaries, so the interval must be chosen per platform |
 | I8 | Optional correlation with authorized Windows event logs (for example Security 4663 object-access auditing) for process attribution. | F9 | High; needs audit policy changes and admin rights, which require your explicit approval | Process and user attribution where auditing is enabled |
 
-My recommendation is to approve **I1–I4 and I6** as the core of v2.0, keep
-I5 as an experimental option, and decide on I7 and I8 after the Windows
-baseline results are available.
+My recommendation, updated with the Windows results: approve **I1–I4, I6 and I7**
+as the core of v2.0, and keep I5 as an experimental option. Note that I4 mainly
+helps on Linux, because on Windows latency is limited by event delivery (W1),
+not by hashing. I8 still needs your separate approval, because it requires
+administrator rights and audit-policy changes.
+
+## Windows findings and platform differences (v1.0 baseline)
+
+**Windows setup.** VirtualBox VM `CRAION-Win10` running Windows 10 IoT Enterprise
+LTSC 2019 (build 17763), with 2 vCPU and 6 GB RAM. The VM disk is a dynamically
+allocated VDI on the host. Python 3.12.8, watchdog 7.1.1 with the native
+`WindowsApiObserver` (ReadDirectoryChangesW). Windows Defender real-time
+protection was **on**, which is the default configuration. The same CRAION code,
+experiment definitions and 5 repetitions per condition were used as on Linux.
+The Linux run used watchdog 6.0.0 and Python 3.13.
+
+### Confirmed findings (Windows)
+
+**W1. Events arrive in batches, and latency is about 500× higher than on Linux.**
+Median latency from operation start to alert was 577 ms on Windows, against
+1.0 ms on Linux (Experiment A). The 95th percentile was 1,256 ms. Almost all of
+that is *delivery* delay: the median handler processing time was 0.7 ms per
+event. Inter-event gaps show that 92 % of events arrived within 5 ms of the
+previous one, separated by pauses of about 0.7 s. So the delay is spread roughly
+evenly between 0 and 1.5 s. In addition, for 40 operations across all experiments (A 9, B 2, F 3, G 26)
+the first alert arrived more than 5 s after the operation, up to about 7 s.
+They are counted as misses under the 5 s deadline, which is why A's recall
+is 0.981 and recall under sustained 1 MB load is 0.916.
+
+**W2. Events were lost under bursts.** Of 2,500 back-to-back appends, 171 (6.8 %)
+produced no event at all on Windows. Linux lost none (5,000 of 5,000 expected
+events). Bursts of 10 and 100 lost nothing.
+
+**W3. A move into another folder is reported only as `deleted`.** All 60 cross-folder
+moves in Experiment A were classified as deletions (type-correct 0 % against
+100 % on Linux). The destination was not reported. After a move the canary is
+therefore lost in the same way as after a rename (F2).
+
+**W4. Fewer duplicate alerts, because Windows has no close-after-write event.**
+Windows produced 1.38 alerts per operation, against 1.75 on Linux. Five rapid
+appends to one file produced about 1 event in total (51 events for 50 files),
+against 10 on Linux, because Windows coalesced them. Every file was still alerted.
+`replace_atomic` produced 2 alerts (`deleted` + `replaced`) and `delete_recreate`
+produced 3.
+
+**W5. Far fewer false positives on Windows (FPR 0.077 against 0.40), partly by
+accident.** On Windows:
+- `open_rw_no_write` produced no event at all.
+- `attr_toggle` produced an `attrib` event (new in watchdog 7). The v1.0 rule does
+  not list that type as alerting, so it did not alert.
+- `touch_mtime` produced `modified` in 23 of 40 trials (false alert) and `attrib`
+  in 17 (no alert).
+
+The lower FPR is not a property of the detection logic. It comes from what the
+OS and library report, and from an unlisted event type. A later watchdog version
+could change it.
+
+**W6. The rename blind spot (F2) is the same on Windows.** No follow-up
+modification or deletion of a renamed canary produced any event (0 of 100 on
+both platforms).
+
+**W7. Monitor resource use is low but higher than on Linux.** Measured over
+the monitor's process tree (see the note on the sampler fix below):
+- idle CPU was 0.1–0.3 % of one core, as on Linux;
+- peak RSS was 23–30 MiB (Linux: 23–34 MiB);
+- under sustained load, CPU was 5.7 % (4 KB, 20 ops/s) and 8.7 % (1 MB,
+  10 ops/s), about 2–2.5× Linux (2.9 % and 3.6 %), with larger variation
+  between repetitions.
+
+**W8. Reading files is about 60× slower in the VM (hypothesis about the cause).**
+- Full-file SHA-256 verification took 912 ms per 16 MB canary, against 16 ms on
+  Linux.
+- Scanning 5,000 × 4 KB canaries took 89 s, against 0.11 s.
+- Generating 5,000 TXT canaries took 203 s, against 4 s.
+
+These are measured values. The *cause* is not established. The most likely
+candidates are Windows Defender's on-access scanning of newly written files and
+virtualised disk I/O.
+
+### Hypotheses (not tested yet)
+
+- **H1.** The batching in W1 comes from the watchdog Windows emitter, Defender's
+  filesystem filter or virtualisation. Test by repeating Experiment A on a
+  physical Windows machine, and with a Defender exclusion for the research
+  folder. The exclusion changes a security setting, so it needs your explicit
+  permission.
+- **H2.** The loss in W2 is a ReadDirectoryChangesW buffer overflow. Test by
+  logging watchdog/OS overflow signals and by varying burst rate.
+- **H3.** The slow reads in W8 come from Defender. Test with the same exclusion
+  as in H1.
+
+### Consequences for the v2.0 proposals
+
+- **I1 (follow renamed or moved canaries)** matters even more on Windows. A
+  cross-folder move gives no destination, so the canary has to be re-identified
+  by file ID or by a periodic scan.
+- **I7 (periodic integrity sweep)** is now justified by evidence: Windows lost
+  6.8 % of events under a burst. A sweep is the only backstop for lost events.
+- **I4 (asynchronous hashing)** helps much less on Windows. Handler time is under
+  1 ms, while delivery takes about 600 ms. On Windows the delivery path, not
+  hashing, limits latency.
+- **I2 (integrity-aware rule)** should include `attrib` explicitly as an
+  informational type instead of leaving it out by accident.
+- The evaluation must use **sequence-level or event-based metrics** wherever
+  operations on one canary are closer together than the delivery delay. On
+  Windows that is up to 1.5 s, so per-operation attribution produced two
+  artifacts, in `repeat_append_x5` and in the chained conditions.
+
+### Measurement correction made during the Windows run
+
+The first Windows run measured CPU and memory of the wrong process. On Windows
+a virtual-environment `python.exe` is a launcher that starts the real
+interpreter as a child, so the sampler recorded the launcher (2.5 MiB, 0 % CPU).
+The sampler now measures the whole process tree (CRAION commit "Fix resource
+sampling on Windows"), and Experiment G was re-run on Windows with the fix. Only
+the re-run's G data is published. Resource figures for Windows Experiments A–F
+come from the first run and are **not valid**, so they are excluded from the
+conclusions. Linux was not affected: it ran without a virtual environment, so
+the monitor was a single process.

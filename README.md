@@ -12,13 +12,15 @@ resource cost of canary-based ransomware detection.
 > those conditions only. Nothing here demonstrates pre-encryption detection
 > in the real world.
 
-**Current version: v1.0.0, the baseline.** It is a deliberately simple detector:
+**Current version: v1.0.1, the baseline, measured on Linux and Windows.** It is a deliberately simple detector:
 *any unexpected change to a registered canary raises an alert*. Its measured
 weaknesses are the input for a future v2.0, which will only be built after
 the baseline findings have been reviewed.
 
 * Baseline report (measured results, weaknesses, proposed improvements):
   [`reports/baseline_report.md`](reports/baseline_report.md)
+* Windows baseline report: [`reports/windows/baseline_report_windows.md`](reports/windows/baseline_report_windows.md)
+* Linux vs Windows comparison: [`reports/platform_comparison.md`](reports/platform_comparison.md)
 * Methodology and metric definitions: [`docs/methodology.md`](docs/methodology.md)
 * Architecture: [`docs/architecture.md`](docs/architecture.md)
 
@@ -113,8 +115,8 @@ data/          disposable research directory (git-ignored)
 ## Known limitations (v1.0)
 
 See section 3 of the baseline report. In short: synthetic workload only;
-the published datasets come from Linux (inotify), while Windows behaviour has
-to be measured separately; there is no process or user attribution; every
+on Windows (measured in a VM) events arrive with about 0.6 s delay and some
+are lost under heavy bursts; there is no process or user attribution; every
 change alerts, including metadata-only changes, and duplicates are not
 suppressed; the registry does not follow renamed canaries; hashing is
 synchronous in the event thread.
