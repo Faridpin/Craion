@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 import time
 
 import pytest
@@ -48,7 +49,10 @@ def test_detects_modification_deletion_rename(running):
     os.remove(recs[1].path(root))
     os.rename(recs[2].path(root), recs[2].path(root).with_name("renamed.txt"))
     os.replace(recs[3].path(root), cfg.research.scratch_dir / "moved.txt")
-    assert _wait_for(lambda: {"modified", "deleted", "renamed", "moved"} <= {e["event_type"] for e in _events(cfg)})
+    # Platform difference measured in the baseline: on Windows (ReadDirectoryChangesW) a move into
+    # another directory is reported as a deletion, not as a move. See docs/baseline_findings.md.
+    expected = {"modified", "deleted", "renamed"} | ({"moved"} if sys.platform != "win32" else set())
+    assert _wait_for(lambda: expected <= {e["event_type"] for e in _events(cfg)})
     ev = _events(cfg)
     by = {e["canary_id"]: e for e in ev}
     mod = next(e for e in ev if e["canary_id"] == recs[0].canary_id and e["event_type"] == "modified")
