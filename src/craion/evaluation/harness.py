@@ -131,11 +131,27 @@ def run_condition(cfg: Config, cond: Condition, rep: int, out_root: Path, observ
     if cond.pre_plan is not None:
         pre = cond.pre_plan(registry, random.Random(seed + 7))
         trials += _execute(pre, registry, run_dir, run_cfg, ctx, 0.0, phase="offline", start_index=0)
-    spawn_ns = time.time_ns()
-    proc = subprocess.Popen(cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    startup_retries = 0
+    while True:
+        spawn_ns = time.time_ns()
+        proc = subprocess.Popen(cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        try:
+            ready = _wait_ready(events_path, proc, cfg.experiments.startup_timeout_s * (1 + startup_retries))
+            break
+        except (TimeoutError, RuntimeError) as exc:
+            # A monitor that fails to start is a harness problem, not a measurement: record it,
+            # discard that attempt and retry once with a doubled timeout (seen once in a Windows VM).
+            proc.kill()
+            proc.communicate()
+            with (raw_dir / "startup_failures.txt").open("a", encoding="utf-8") as fh:
+                fh.write(f"{time.time_ns()} attempt {startup_retries + 1}: {exc}\n")
+            if startup_retries >= 1:
+                raise
+            startup_retries += 1
+            if events_path.exists():
+                events_path.unlink()
     sampler: ResourceSampler | None = None
     try:
-        ready = _wait_ready(events_path, proc, cfg.experiments.startup_timeout_s)
         sampler = ResourceSampler(proc.pid, cfg.experiments.resource_sample_interval_s)
         sampler.start()
         sampler.mark("idle_start")
@@ -206,6 +222,7 @@ def run_condition(cfg: Config, cond: Condition, rep: int, out_root: Path, observ
         "monitor_stats": stopped.get("stats", {}),
         "monitor_cpu_seconds": cpu_seconds,
         "monitor_returncode": proc.returncode,
+        "monitor_startup_retries": startup_retries,
     }
     _safe_rmtree(run_dir, base_research)  # disposable data; regenerable from the seed
     return RunResult(attributed, events, resources, meta)
