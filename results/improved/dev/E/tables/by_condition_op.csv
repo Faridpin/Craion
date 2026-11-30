@@ -1,0 +1,18 @@
+condition,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+mixed_benign_and_test,append,8,1,1.0,1.0,,1.0,1.0,1.0,1.0684230000000001,1.8563412999999997,modified
+mixed_benign_and_test,attr_toggle,16,0,0.0,,0.0,0.0,1.0,,,,modified
+mixed_benign_and_test,copy_out,16,0,0.0,,0.0,0.0,0.0,,,,
+mixed_benign_and_test,decoy_create,8,0,0.0,,0.0,0.0,0.0,,,,
+mixed_benign_and_test,decoy_delete,8,0,0.0,,0.0,0.0,0.0,,,,
+mixed_benign_and_test,decoy_modify,8,0,0.0,,0.0,0.0,0.0,,,,
+mixed_benign_and_test,delete,8,1,1.0,1.0,,1.0,1.0,1.0,0.2494095,0.3950022499999999,deleted
+mixed_benign_and_test,delete_recreate,8,1,1.0,1.0,,1.0,3.0,1.0,-0.090182,0.07436554999999999,deleted; modified; replaced
+mixed_benign_and_test,move,8,1,1.0,1.0,,1.0,1.0,1.0,0.6988334999999999,0.8017266000000001,moved
+mixed_benign_and_test,open_rw_no_write,16,0,0.0,,0.0,0.0,1.0,,,,closed_write
+mixed_benign_and_test,overwrite_prefix,8,1,1.0,1.0,,1.0,1.0,1.0,1.0084685,2.15314695,modified
+mixed_benign_and_test,read_full,16,0,0.0,,0.0,0.0,0.0,,,,
+mixed_benign_and_test,rename,8,1,1.0,1.0,,1.0,1.0,1.0,0.740745,1.49341485,renamed
+mixed_benign_and_test,replace_atomic,8,1,1.0,1.0,,1.0,1.0,1.0,0.6592450000000001,0.83442495,replaced
+mixed_benign_and_test,stat_only,16,0,0.0,,0.0,0.0,0.0,,,,
+mixed_benign_and_test,touch_mtime,16,0,0.0,,0.0,0.0,1.0,,,,modified
+mixed_benign_and_test,truncate,8,1,1.0,1.0,,1.0,1.0,1.0,1.0254955,1.9054096499999995,modified

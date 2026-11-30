@@ -76,11 +76,17 @@ def _cmd_monitor(cfg, a) -> int:
 
     if a.quiet:
         cfg = cfg.with_overrides(logging={"terminal_alerts": False})
+    engine = a.engine or cfg.monitoring.engine
     setup_error_logging(cfg.logging.errors_path, cfg.logging.level)
     reg = load_registry(cfg)
-    mon = CanaryMonitor(cfg, reg, events_path=Path(a.events) if a.events else None, observer_kind=a.observer)
+    events = Path(a.events) if a.events else None
+    if engine == "v1":
+        mon = CanaryMonitor(cfg, reg, events_path=events, observer_kind=a.observer)
+    else:
+        from craion.monitoring.engine_v2 import CanaryMonitorV2
+        mon = CanaryMonitorV2(cfg, reg, events_path=events, observer_kind=a.observer)
     if not a.quiet:
-        print(f"CRAION {__version__} monitoring {len(reg)} canaries under {reg.research_dir}")
+        print(f"CRAION {__version__} [{engine} engine] monitoring {len(reg)} canaries under {reg.research_dir}")
         print(f"Events log: {mon.events_path}  (Ctrl+C to stop)")
     stats = mon.run(duration_s=a.duration, stop_file=Path(a.stop_file) if a.stop_file else None)
     if not a.quiet:
@@ -121,10 +127,18 @@ def _cmd_export(cfg, a) -> int:
 def _cmd_experiment(cfg, a) -> int:
     from craion.evaluation.runner import run_experiment
 
-    ids = ["A", "B", "C", "D", "E", "F", "G"] if a.ids == ["all"] else a.ids
+    from craion.evaluation.experiments import EXPERIMENTS
+
+    if a.ids == ["all"]:
+        ids = ["A", "B", "C", "D", "E", "F", "G"]
+    elif a.ids == ["final"]:
+        ids = sorted(k for k in EXPERIMENTS if k.startswith("V"))
+    else:
+        ids = a.ids
     out = Path(a.out).resolve() if a.out else None
     for exp in ids:
-        d = run_experiment(cfg, exp, reps=a.reps, out_root=out, observer=a.observer)
+        d = run_experiment(cfg, exp, reps=a.reps, out_root=out, observer=a.observer,
+                           engine=a.engine or cfg.monitoring.engine, seed=a.seed)
         print(f"[{exp}] results written to {d}")
     return 0
 
@@ -194,6 +208,7 @@ def build_parser() -> argparse.ArgumentParser:
     m.add_argument("--events", help="events JSONL path (default from config)")
     m.add_argument("--stop-file", help="stop when this file appears (used by the harness)")
     m.add_argument("--observer", choices=["auto", "polling"], default="auto")
+    m.add_argument("--engine", choices=["v1", "v2"], help="detection engine (default from config)")
     m.add_argument("--quiet", action="store_true")
     m.set_defaults(func=_cmd_monitor)
 
@@ -207,10 +222,12 @@ def build_parser() -> argparse.ArgumentParser:
     e.set_defaults(func=_cmd_export)
 
     x = sub.add_parser("experiment", help="run safe synthetic experiments")
-    x.add_argument("ids", nargs="+", help="experiment ids A-G or 'all'")
+    x.add_argument("ids", nargs="+", help="experiment ids (A-G baseline, V1-V6 final), 'all' or 'final'")
     x.add_argument("--reps", type=int, help="repetitions per condition (default from config)")
     x.add_argument("--out", help="output root (default experiments.output_directory)")
     x.add_argument("--observer", choices=["auto", "polling"], default="auto")
+    x.add_argument("--engine", choices=["v1", "v2"], help="detection engine (default from config)")
+    x.add_argument("--seed", type=int, help="override the base seed (final evaluation uses unseen seeds)")
     x.set_defaults(func=_cmd_experiment)
 
     an = sub.add_parser("analyze", help="compute metrics from experiment datasets")

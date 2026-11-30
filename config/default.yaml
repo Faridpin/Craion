@@ -20,10 +20,17 @@ canary:
   registry_file: registry.json # stored inside the research directory
 
 monitoring:
+  engine: v2                   # v2 = improved engine; v1 = original baseline (unchanged)
   recursive: true
   hash_on_event: true          # compute SHA-256 when an event is observed
   ignore_event_types: [opened, closed_no_write]
   status_interval_s: 0         # 0 = no periodic status line
+
+v2:                            # settings of the v2.0 engine only
+  correlation_window_s: 1.0    # events of one canary within this gap form one incident (one alert)
+  hash_workers: 2              # background hashing threads
+  sweep_interval_s: 30         # periodic stat-based integrity sweep; 0 disables
+  startup_check: true          # full SHA-256 check of all canaries when monitoring starts
 
 logging:
   directory: results/logs

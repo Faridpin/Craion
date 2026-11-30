@@ -1,0 +1,17 @@
+condition,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+size_1024KB,append,8,1,1.0,1.0,,1.0,1.0,1.0,1.778861,2.2432237999999995,modified
+size_1024KB,delete,8,1,1.0,1.0,,1.0,1.0,1.0,-0.23553000000000002,-0.05691705000000005,deleted
+size_1024KB,overwrite_prefix,8,1,1.0,1.0,,1.0,1.0,1.0,1.8951634999999998,5.48315215,modified
+size_1024KB,replace_atomic,8,1,1.0,1.0,,1.0,1.0,1.0,0.697624,1.3693678499999997,replaced
+size_16384KB,append,8,1,1.0,1.0,,1.0,1.0,1.0,14.380139999999999,15.26084455,modified
+size_16384KB,delete,8,1,1.0,1.0,,1.0,1.0,1.0,-2.691493,-2.25363775,deleted
+size_16384KB,overwrite_prefix,8,1,1.0,1.0,,1.0,1.0,1.0,14.319197499999998,15.678778349999998,modified
+size_16384KB,replace_atomic,8,1,1.0,1.0,,1.0,1.0,1.0,0.639607,0.8189868499999999,replaced
+size_4KB,append,8,1,1.0,1.0,,1.0,1.0,1.0,1.2208955000000001,2.1408398999999996,modified
+size_4KB,delete,8,1,1.0,1.0,,1.0,1.0,1.0,0.2587305,0.9062093999999996,deleted
+size_4KB,overwrite_prefix,8,1,1.0,1.0,,1.0,1.0,1.0,0.8819245,1.386813,modified
+size_4KB,replace_atomic,8,1,1.0,1.0,,1.0,1.0,1.0,0.631815,1.0339295499999999,replaced
+size_64KB,append,8,1,1.0,1.0,,1.0,1.0,1.0,0.931257,1.9731772999999995,modified
+size_64KB,delete,8,1,1.0,1.0,,1.0,1.0,1.0,0.226163,0.3777249,deleted
+size_64KB,overwrite_prefix,8,1,1.0,1.0,,1.0,1.0,1.0,0.995232,2.3917456499999994,modified
+size_64KB,replace_atomic,8,1,1.0,1.0,,1.0,1.0,1.0,0.6181380000000001,2.1800991499999993,replaced

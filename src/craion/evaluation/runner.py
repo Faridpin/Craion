@@ -16,12 +16,15 @@ from craion.evaluation.harness import run_condition
 EVENT_COLUMNS = ["experiment", "condition", "variable", "value", "rep", "event_seq", "ts_ns", "emitted_ts_ns", "canary_id",
                  "file_format", "raw_event_type", "event_type", "integrity_changed", "alert",
                  "current_size", "previous_size", "hash_time_s", "processing_time_s", "error",
-                 "process", "user"]
+                 "process", "user", "engine", "severity", "incident_id", "source", "merged_events",
+                 "queue_delay_s", "matched_by"]
 
 
 def run_experiment(cfg: Config, exp_id: str, reps: int | None = None, out_root: Path | None = None,
-                   observer: str = "auto", progress: bool = True) -> Path:
+                   observer: str = "auto", progress: bool = True, engine: str = "v1", seed: int | None = None) -> Path:
     exp_id = exp_id.upper()
+    if seed is not None:
+        cfg = cfg.with_overrides(canary={"seed": seed})
     if exp_id not in EXPERIMENTS:
         raise ValueError(f"Unknown experiment {exp_id}; choose from {sorted(EXPERIMENTS)}")
     reps = reps or cfg.experiments.repetitions
@@ -36,7 +39,7 @@ def run_experiment(cfg: Config, exp_id: str, reps: int | None = None, out_root: 
         for rep in range(reps):
             if progress:
                 print(f"[{exp_id}] {cond.name} rep {rep + 1}/{reps} ...", flush=True)
-            res = run_condition(cfg, cond, rep, out_root, observer=observer)
+            res = run_condition(cfg, cond, rep, out_root, observer=observer, engine=engine)
             trials += res.trials
             events += res.events
             resources += res.resources
@@ -60,6 +63,8 @@ def run_experiment(cfg: Config, exp_id: str, reps: int | None = None, out_root: 
                         else cfg.experiments.inter_op_delay_s,
                         "idle_before_s": c.idle_before_s} for c in conditions],
         "observer": observer,
+        "engine": engine,
+        "v2_settings": vars(cfg.v2) if engine == "v2" else None,
         "detection_deadline_s": cfg.experiments.detection_deadline_s,
         "settle_time_s": cfg.experiments.settle_time_s,
         "base_seed": cfg.canary.seed,

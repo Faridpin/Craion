@@ -53,6 +53,8 @@ class Condition:
     idle_after_s: float = 0.0
     measure_verify: bool = False
     extra: dict[str, Any] = field(default_factory=dict)
+    v2_overrides: dict[str, Any] = field(default_factory=dict)
+    pre_plan: "PlanBuilder | None" = None   # operations executed while the monitor is NOT running
 
 
 @dataclass
@@ -86,7 +88,8 @@ def _wait_ready(events_path: Path, proc: subprocess.Popen, timeout: float) -> di
     raise TimeoutError("Monitor did not become ready in time")
 
 
-def run_condition(cfg: Config, cond: Condition, rep: int, out_root: Path, observer: str = "auto") -> RunResult:
+def run_condition(cfg: Config, cond: Condition, rep: int, out_root: Path, observer: str = "auto",
+                  engine: str = "v1") -> RunResult:
     base_research = ensure_research_directory(cfg.research.directory)
     runs_root = ensure_research_directory(base_research / "runs")
     run_dir = runs_root / cond.experiment / cond.name / f"rep{rep}"
@@ -103,7 +106,8 @@ def run_condition(cfg: Config, cond: Condition, rep: int, out_root: Path, observ
 
     seed = cfg.canary.seed + 1000 * rep
     run_cfg = cfg.with_overrides(research={"directory": str(run_dir)},
-                                 logging={"directory": str(raw_dir), "terminal_alerts": False})
+                                 logging={"directory": str(raw_dir), "terminal_alerts": False},
+                                 **({"v2": cond.v2_overrides} if cond.v2_overrides else {}))
     t0 = time.perf_counter()
     registry = generate_canaries(run_cfg, seed=seed, **cond.gen)
     gen_time = time.perf_counter() - t0
@@ -121,11 +125,15 @@ def run_condition(cfg: Config, cond: Condition, rep: int, out_root: Path, observ
     env = dict(os.environ)
     env["PYTHONPATH"] = str(PROJECT_ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
     cmd = [sys.executable, "-m", "craion.cli", "--config", str(cfg_path), "monitor",
-           "--events", str(events_path), "--stop-file", str(stop_file), "--quiet", "--observer", observer]
+           "--events", str(events_path), "--stop-file", str(stop_file), "--quiet", "--observer", observer, "--engine", engine]
+    ctx = OpContext(research_dir=run_dir, scratch_dir=run_cfg.research.scratch_dir)
+    trials: list[dict] = []
+    if cond.pre_plan is not None:
+        pre = cond.pre_plan(registry, random.Random(seed + 7))
+        trials += _execute(pre, registry, run_dir, run_cfg, ctx, 0.0, phase="offline", start_index=0)
     spawn_ns = time.time_ns()
     proc = subprocess.Popen(cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     sampler: ResourceSampler | None = None
-    trials: list[dict] = []
     try:
         ready = _wait_ready(events_path, proc, cfg.experiments.startup_timeout_s)
         sampler = ResourceSampler(proc.pid, cfg.experiments.resource_sample_interval_s)
@@ -136,37 +144,8 @@ def run_condition(cfg: Config, cond: Condition, rep: int, out_root: Path, observ
 
         rng = random.Random(seed)
         plan = cond.plan(registry, rng)
-        ctx = OpContext(research_dir=run_dir, scratch_dir=run_cfg.research.scratch_dir)
         delay = cfg.experiments.inter_op_delay_s if cond.inter_op_delay_s is None else cond.inter_op_delay_s
-        for i, (op_name, cid, suffix) in enumerate(plan):
-            spec = OPS[op_name]
-            if cid is not None:
-                rec = registry.get(cid)
-                path = rec.path(run_dir)
-                if suffix:
-                    path = path.with_name(path.name + suffix)
-            else:
-                rec = None
-                path = run_cfg.research.canary_dir / f"decoy_{i:05d}.txt"
-            assert_inside(path, run_dir)
-            start = time.time_ns()
-            error = None
-            try:
-                spec.func(path, ctx)
-            except OSError as exc:
-                error = f"{type(exc).__name__}: {exc}"
-            end = time.time_ns()
-            trials.append({
-                "trial": i, "op": op_name, "label": spec.label,
-                "expected_types": "|".join(spec.expected_types),
-                "canary_id": cid, "file_format": rec.file_format if rec else "txt",
-                "category": rec.category if rec else "decoy",
-                "size_bytes": rec.size_bytes if rec else None,
-                "path_suffix": suffix, "op_start_ns": start, "op_end_ns": end,
-                "op_duration_s": (end - start) / 1e9, "op_error": error,
-            })
-            if delay:
-                time.sleep(delay)
+        trials += _execute(plan, registry, run_dir, run_cfg, ctx, delay, phase="online", start_index=len(trials))
         sampler.mark("ops_end")
         time.sleep(cfg.experiments.settle_time_s + cond.idle_after_s)
         sampler.mark("settle_end")
@@ -203,7 +182,7 @@ def run_condition(cfg: Config, cond: Condition, rep: int, out_root: Path, observ
         cpu_seconds = None
 
     tag = {"experiment": cond.experiment, "condition": cond.name, "variable": cond.variable,
-           "value": cond.value, "rep": rep}
+           "value": cond.value, "rep": rep, "engine": engine}
     for t in attributed:
         t.update(tag)
     for e in events:
@@ -243,6 +222,45 @@ def alert_time_ns(e: dict) -> int:
     if v is not None and not (isinstance(v, float) and v != v):
         return int(v)
     return int(e["ts_ns"] + float(e.get("processing_time_s") or 0.0) * 1e9)
+
+
+def _execute(plan: list[PlanStep], registry: Registry, run_dir: Path, run_cfg: Config, ctx: OpContext,
+             delay: float, phase: str, start_index: int) -> list[dict]:
+    """Run plan steps; return trial records with ground truth and timestamps."""
+    out = []
+    for k, (op_name, cid, suffix) in enumerate(plan):
+        i = start_index + k
+        spec = OPS[op_name]
+        if cid is not None:
+            rec = registry.get(cid)
+            path = rec.path(run_dir)
+            if suffix == "@scratch":
+                path = run_cfg.research.scratch_dir / path.name
+            elif suffix:
+                path = path.with_name(path.name + suffix)
+        else:
+            rec = None
+            path = run_cfg.research.canary_dir / f"decoy_{i:05d}.txt"
+        assert_inside(path, run_dir)
+        start = time.time_ns()
+        error = None
+        try:
+            spec.func(path, ctx)
+        except OSError as exc:
+            error = f"{type(exc).__name__}: {exc}"
+        end = time.time_ns()
+        out.append({
+            "trial": i, "op": op_name, "label": spec.label, "phase": phase,
+            "expected_types": "|".join(spec.expected_types),
+            "canary_id": cid, "file_format": rec.file_format if rec else "txt",
+            "category": rec.category if rec else "decoy",
+            "size_bytes": rec.size_bytes if rec else None,
+            "path_suffix": suffix, "op_start_ns": start, "op_end_ns": end,
+            "op_duration_s": (end - start) / 1e9, "op_error": error,
+        })
+        if delay:
+            time.sleep(delay)
+    return out
 
 
 def attribute(trials: list[dict], events: list[dict], deadline_s: float) -> list[dict]:

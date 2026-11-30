@@ -180,3 +180,128 @@ DESCRIPTIONS = {
     "F": "Monitoring reliability (bursts, chained and repeated operations)",
     "G": "Resource consumption (idle and sustained load)",
 }
+
+
+# ---------------------------------------------------------------------------
+# Final evaluation suite (v1.0 vs v2.0).
+#
+# These scenarios were defined after v2.0 was implemented and were NOT used
+# to develop or tune it (development used experiments A-G). They differ from
+# A-G in sizes, content, operation sequences, burst sizes and canary counts,
+# and they are run with a new base seed (FINAL_SEED). Both engines run with
+# identical configurations, seeds and plans.
+# ---------------------------------------------------------------------------
+
+FINAL_SEED = 7919
+
+
+def plan_chain(steps: list[tuple[str, str | None]], n: int) -> Callable[[Registry, random.Random], list[PlanStep]]:
+    """A multi-step operation sequence applied to each of ``n`` canaries."""
+    def build(reg: Registry, rng: random.Random) -> list[PlanStep]:
+        ids = [r.canary_id for r in reg][:n]
+        return [(op, cid, suffix) for cid in ids for op, suffix in steps]
+    return build
+
+
+def final_v1() -> list[Condition]:
+    per_op = 2
+    return [Condition("V1", "ops_128KB_contract", "file_format", "pdf|docx|xlsx|txt",
+                      gen={"formats": ["pdf", "docx", "xlsx", "txt"], "quantity_per_format": len(POSITIVE_OPS) * per_op,
+                           "target_size_bytes": 128 * KB, "categories": ["contract"]},
+                      plan=plan_by_group(POSITIVE_OPS, per_op))]
+
+
+def final_v2() -> list[Condition]:
+    from craion.evaluation.operations import FINAL_ONLY_BENIGN_OPS
+    benign = BENIGN_CANARY_OPS + FINAL_ONLY_BENIGN_OPS
+    q = len(POSITIVE_OPS) + len(benign) * 2
+
+    def plan(reg: Registry, rng: random.Random) -> list[PlanStep]:
+        groups: dict[str, list[str]] = defaultdict(list)
+        for r in reg:
+            groups[r.file_format].append(r.canary_id)
+        steps: list[PlanStep] = []
+        for _, ids in sorted(groups.items()):
+            it = iter(ids)
+            steps += [(op, next(it), None) for op in POSITIVE_OPS]
+            steps += [(op, next(it), None) for op in benign for _ in range(2)]
+        steps += [(op, None, None) for op in DECOY_OPS for _ in range(3)]
+        rng.shuffle(steps)
+        return steps
+    return [Condition("V2", "benign_workload_32KB_memo", "workload", "mixed",
+                      gen={"formats": ["pdf", "docx", "xlsx", "txt"], "quantity_per_format": q,
+                           "target_size_bytes": 32 * KB, "categories": ["memo"]},
+                      plan=plan)]
+
+
+def final_v3() -> list[Condition]:
+    base = {"formats": ["txt", "docx"], "quantity_per_format": 8, "target_size_bytes": 16 * KB,
+            "categories": ["inventory"]}
+    seqs = {
+        "rename_then_append": [("rename", None), ("append", ".renamed")],
+        "rename_then_delete": [("rename", None), ("delete", ".renamed")],
+        "move_then_append": [("move", None), ("append", "@scratch")],
+        "move_then_delete": [("move", None), ("delete", "@scratch")],
+    }
+    return [Condition("V3", name, "sequence", "->".join(op for op, _ in steps), gen=dict(base),
+                      plan=plan_chain(steps, 16), inter_op_delay_s=1.5)
+            for name, steps in seqs.items()]
+
+
+def final_v4() -> list[Condition]:
+    conds = [Condition("V4", f"burst_{n}", "burst_size", n,
+                       gen={"formats": ["txt"], "quantity_per_format": n, "target_size_bytes": 8 * KB,
+                            "categories": ["memo"]},
+                       plan=plan_by_group(["append"], n), inter_op_delay_s=0.0, idle_after_s=12.0,
+                       v2_overrides={"sweep_interval_s": 5})
+             for n in (250, 1000)]
+    conds.append(Condition("V4", "burst_rename_200", "burst_size", "200 renames",
+                           gen={"formats": ["txt"], "quantity_per_format": 200, "target_size_bytes": 8 * KB,
+                                "categories": ["memo"]},
+                           plan=plan_by_group(["rename"], 200), inter_op_delay_s=0.0, idle_after_s=12.0,
+                           v2_overrides={"sweep_interval_s": 5}))
+    return conds
+
+
+def final_v5() -> list[Condition]:
+    ops = ["append", "overwrite_prefix", "replace_atomic", "delete"]
+    return [Condition("V5", f"size_{size // MB}MB", "target_size_bytes", size,
+                      gen={"formats": ["txt"], "quantity_per_format": len(ops) * 3, "target_size_bytes": size,
+                           "categories": ["contract"]},
+                      plan=plan_by_group(ops, 3), measure_verify=True)
+            for size in (4 * MB, 32 * MB)]
+
+
+def final_v6() -> list[Condition]:
+    def pre(reg: Registry, rng: random.Random) -> list[PlanStep]:
+        ids = [r.canary_id for r in reg]
+        return ([("append", c, None) for c in ids[0:5]] + [("delete", c, None) for c in ids[5:10]]
+                + [("rename", c, None) for c in ids[10:15]] + [("read_full", c, None) for c in ids[15:20]])
+    return [Condition("V6", "offline_tamper", "phase", "changes while monitor stopped",
+                      gen={"formats": ["txt", "pdf"], "quantity_per_format": 10, "target_size_bytes": 32 * KB,
+                           "categories": ["report"]},
+                      plan=_empty, pre_plan=pre, idle_after_s=2.0)]
+
+
+def final_v7() -> list[Condition]:
+    return [
+        Condition("V7", "idle_2000", "n_canaries", 2000,
+                  gen={"formats": ["txt"], "quantity_per_format": 2000, "target_size_bytes": 8 * KB, "categories": ["memo"]},
+                  plan=_empty, idle_before_s=10.0),
+        Condition("V7", "load_8KB_30ops_s", "load", "300 appends @30/s, 8KB",
+                  gen={"formats": ["txt"], "quantity_per_format": 300, "target_size_bytes": 8 * KB, "categories": ["memo"]},
+                  plan=plan_by_group(["append"], 300), inter_op_delay_s=1 / 30, idle_before_s=2.0),
+    ]
+
+
+EXPERIMENTS.update({"V1": final_v1, "V2": final_v2, "V3": final_v3, "V4": final_v4,
+                    "V5": final_v5, "V6": final_v6, "V7": final_v7})
+DESCRIPTIONS.update({
+    "V1": "Final: all positive operations, 4 formats, 128 KB, 'contract' content",
+    "V2": "Final: benign-heavy workload incl. identical saves, 4 formats, 32 KB",
+    "V3": "Final: follow-the-canary sequences (rename/move, then modify/delete), 1.5 s apart",
+    "V4": "Final: bursts of 250/1000 appends and 200 renames (sweep interval 5 s for v2)",
+    "V5": "Final: large files (4 MB, 32 MB)",
+    "V6": "Final: tampering while the monitor is stopped (startup check)",
+    "V7": "Final: resources, 2000 idle canaries and 30 ops/s load",
+})

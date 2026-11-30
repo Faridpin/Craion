@@ -1,0 +1,33 @@
+file_format,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+docx,append,6,1,1.0,1.0,,1.0,1.0,1.0,0.969802,1.0358445,modified
+docx,delete,6,1,1.0,1.0,,1.0,1.0,1.0,0.13931949999999999,0.25447175,deleted
+docx,delete_recreate,6,1,1.0,1.0,,1.0,3.0,1.0,-0.059695,0.27098475,deleted; modified; replaced
+docx,move,6,1,1.0,1.0,,1.0,1.0,1.0,0.6116285,3.1637025,moved
+docx,overwrite_prefix,6,1,1.0,1.0,,1.0,1.0,1.0,0.8629205,1.1265355000000001,modified
+docx,rename,6,1,1.0,1.0,,1.0,1.0,1.0,0.6387670000000001,0.7725697499999999,renamed
+docx,replace_atomic,6,1,1.0,1.0,,1.0,1.0,1.0,0.4314865,0.6872425,replaced
+docx,truncate,6,1,1.0,1.0,,1.0,1.0,1.0,0.6306115,0.73369475,modified
+pdf,append,6,1,1.0,1.0,,1.0,1.0,1.0,0.8392235,0.95066925,modified
+pdf,delete,6,1,1.0,1.0,,1.0,1.0,1.0,0.0737585,0.34177599999999997,deleted
+pdf,delete_recreate,6,1,1.0,1.0,,1.0,3.0,1.0,-0.002094,0.12366975,deleted; modified; replaced
+pdf,move,6,1,1.0,1.0,,1.0,1.0,1.0,0.6488455,0.71347975,moved
+pdf,overwrite_prefix,6,1,1.0,1.0,,1.0,1.0,1.0,0.9347425,1.1532419999999999,modified
+pdf,rename,6,1,1.0,1.0,,1.0,1.0,1.0,0.5868564999999999,0.6853625,renamed
+pdf,replace_atomic,6,1,1.0,1.0,,1.0,1.0,1.0,0.637709,0.7561605,replaced
+pdf,truncate,6,1,1.0,1.0,,1.0,1.0,1.0,0.6987005,0.8402935,modified
+txt,append,6,1,1.0,1.0,,1.0,1.0,1.0,1.109361,2.3803972499999997,modified
+txt,delete,6,1,1.0,1.0,,1.0,1.0,1.0,0.190691,0.27956775,deleted
+txt,delete_recreate,6,1,1.0,1.0,,1.0,3.0,1.0,-0.12173999999999999,0.006214250000000001,deleted; modified; replaced
+txt,move,6,1,1.0,1.0,,1.0,1.0,1.0,0.5883164999999999,0.7245779999999999,moved
+txt,overwrite_prefix,6,1,1.0,1.0,,1.0,1.0,1.0,1.021623,2.9747269999999997,modified
+txt,rename,6,1,1.0,1.0,,1.0,1.0,1.0,0.619184,0.6999915,renamed
+txt,replace_atomic,6,1,1.0,1.0,,1.0,1.0,1.0,0.501621,0.6199505000000001,replaced
+txt,truncate,6,1,1.0,1.0,,1.0,1.0,1.0,0.6472385,0.75310175,modified
+xlsx,append,6,1,1.0,1.0,,1.0,1.0,1.0,0.9791175000000001,1.1693415,modified
+xlsx,delete,6,1,1.0,1.0,,1.0,1.0,1.0,0.17385899999999999,0.22241475,deleted
+xlsx,delete_recreate,6,1,1.0,1.0,,1.0,3.0,1.0,-0.072821,0.20396525,deleted; modified; replaced
+xlsx,move,6,1,1.0,1.0,,1.0,1.0,1.0,0.6053465,0.68256825,moved
+xlsx,overwrite_prefix,6,1,1.0,1.0,,1.0,1.0,1.0,0.801396,0.8391759999999999,modified
+xlsx,rename,6,1,1.0,1.0,,1.0,1.0,1.0,0.6823735,0.79938075,renamed
+xlsx,replace_atomic,6,1,1.0,1.0,,1.0,1.0,1.0,0.46001000000000003,0.62022575,replaced
+xlsx,truncate,6,1,1.0,1.0,,1.0,1.3333333333333333,1.0,0.5674955,1.14716225,closed_write; modified

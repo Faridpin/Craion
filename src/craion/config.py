@@ -48,10 +48,20 @@ class CanaryConfig:
 
 @dataclass
 class MonitoringConfig:
+    engine: str = "v2"
     recursive: bool = True
     hash_on_event: bool = True
     ignore_event_types: list[str] = field(default_factory=lambda: ["opened", "closed_no_write"])
     status_interval_s: float = 0.0
+
+
+@dataclass
+class V2Config:
+    """Settings of the v2.0 engine (ignored by the v1.0 engine)."""
+    correlation_window_s: float = 1.0
+    hash_workers: int = 2
+    sweep_interval_s: float = 30.0
+    startup_check: bool = True
 
 
 @dataclass
@@ -89,6 +99,7 @@ class Config:
     monitoring: MonitoringConfig
     logging: LoggingConfig
     experiments: ExperimentConfig
+    v2: V2Config = field(default_factory=V2Config)
     source: Path | None = None
     raw: dict[str, Any] = field(default_factory=dict)
 
@@ -132,6 +143,7 @@ def config_from_dict(raw: dict[str, Any], source: Path | None = None, base: Path
         )
         m = raw.get("monitoring") or {}
         monitoring = MonitoringConfig(
+            engine=str(m.get("engine", "v2")).lower(),
             recursive=bool(m.get("recursive", True)),
             hash_on_event=bool(m.get("hash_on_event", True)),
             ignore_event_types=list(m.get("ignore_event_types", ["opened", "closed_no_write"])),
@@ -155,12 +167,19 @@ def config_from_dict(raw: dict[str, Any], source: Path | None = None, base: Path
             startup_timeout_s=float(e.get("startup_timeout_s", 20.0)),
             resource_sample_interval_s=float(e.get("resource_sample_interval_s", 0.1)),
         )
+        w = raw.get("v2") or {}
+        v2 = V2Config(
+            correlation_window_s=float(w.get("correlation_window_s", 1.0)),
+            hash_workers=int(w.get("hash_workers", 2)),
+            sweep_interval_s=float(w.get("sweep_interval_s", 30.0)),
+            startup_check=bool(w.get("startup_check", True)),
+        )
     except (TypeError, ValueError) as exc:
         if isinstance(exc, ConfigError):
             raise
         raise ConfigError(f"Invalid configuration value: {exc}") from exc
 
-    cfg = Config(research, canary, monitoring, logging_cfg, experiments, source=source, raw=copy.deepcopy(raw))
+    cfg = Config(research, canary, monitoring, logging_cfg, experiments, v2=v2, source=source, raw=copy.deepcopy(raw))
     validate(cfg)
     return cfg
 
@@ -178,6 +197,10 @@ def validate(cfg: Config) -> None:
         raise ConfigError("canary.quantity_per_format must be >= 0")
     if cfg.canary.target_size_bytes < 512:
         raise ConfigError("canary.target_size_bytes must be >= 512")
+    if cfg.monitoring.engine not in ("v1", "v2"):
+        raise ConfigError("monitoring.engine must be 'v1' or 'v2'")
+    if cfg.v2.correlation_window_s < 0 or cfg.v2.hash_workers < 1 or cfg.v2.sweep_interval_s < 0:
+        raise ConfigError("invalid v2 settings")
     if cfg.experiments.repetitions < 1:
         raise ConfigError("experiments.repetitions must be >= 1")
     # Import here to avoid a circular import at module load.

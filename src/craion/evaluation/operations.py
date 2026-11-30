@@ -135,6 +135,15 @@ def _open_rw_no_write(p: Path, c: OpContext) -> Path:
     return p
 
 
+def _save_identical(p: Path, c: OpContext) -> Path:
+    """Atomic save of byte-identical content (as an editor does when saving unchanged data)."""
+    target = assert_inside(p, c.research_dir)
+    tmp = assert_inside(p.with_name("~save_" + p.name), c.research_dir)
+    shutil.copyfile(target, tmp)
+    os.replace(tmp, target)
+    return p
+
+
 def _decoy_create(p: Path, c: OpContext) -> Path:
     write_txt(assert_inside(p, c.research_dir), 1, "memo", 3)
     return p
@@ -172,11 +181,13 @@ OPS: dict[str, OpSpec] = {s.name: s for s in [
     OpSpec("touch_mtime", 0, (), func=_touch_mtime),
     OpSpec("attr_toggle", 0, (), func=_attr_toggle),
     OpSpec("open_rw_no_write", 0, (), func=_open_rw_no_write),
+    OpSpec("save_identical", 0, (), func=_save_identical),
     OpSpec("decoy_create", 0, (), targets_canary=False, func=_decoy_create),
     OpSpec("decoy_modify", 0, (), targets_canary=False, func=_decoy_modify),
     OpSpec("decoy_delete", 0, (), targets_canary=False, func=_decoy_delete),
 ]}
 
 POSITIVE_OPS = [n for n, s in OPS.items() if s.label == 1]
-BENIGN_CANARY_OPS = [n for n, s in OPS.items() if s.label == 0 and s.targets_canary]
+BENIGN_CANARY_OPS = [n for n, s in OPS.items() if s.label == 0 and s.targets_canary and n != "save_identical"]
+FINAL_ONLY_BENIGN_OPS = ["save_identical"]  # used only in the final (unseen) evaluation suite
 DECOY_OPS = [n for n, s in OPS.items() if not s.targets_canary]

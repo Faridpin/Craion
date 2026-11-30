@@ -107,7 +107,7 @@ def breakdown(trials: pd.DataFrame, by: list[str]) -> pd.DataFrame:
 
 _ATTR_COLS = ["n_events", "n_alerts", "predicted", "detected", "latency_s", "latency_from_start_s",
               "delivery_latency_s", "observed_types", "type_correct", "duplicate_alerts", "first_processing_s",
-              "first_hash_time_s", "late_alerts"]
+              "first_hash_time_s", "late_alerts", "covered", "expected_observed", "eventually_alerted", "seq_len"]
 
 
 def reattribute(trials: pd.DataFrame, events: pd.DataFrame, deadline_s: float) -> pd.DataFrame:
@@ -134,21 +134,110 @@ def reattribute(trials: pd.DataFrame, events: pd.DataFrame, deadline_s: float) -
     return pd.DataFrame(out)
 
 
+def _alert_time(e: pd.Series) -> float:
+    v = e.get("emitted_ts_ns")
+    if v is not None and not pd.isna(v):
+        return float(v)
+    return float(e["ts_ns"]) + float(e.get("processing_time_s") or 0.0) * 1e9
+
+
+def event_and_sequence_metrics(trials: pd.DataFrame, events: pd.DataFrame, deadline_s: float) -> pd.DataFrame:
+    """Improvement I6: metrics that do not depend on splitting time into per-operation windows.
+
+    Adds per-trial columns:
+
+    * ``covered``: within [op start, op end + deadline] the canary has an alert, or an event that
+      belongs to an incident that raised an alert (v2 merges related events into one incident);
+    * ``expected_observed``: an event of an expected type was recorded for the canary in that interval;
+    * ``eventually_alerted``: any alert for the canary after the operation started, before the
+      monitor stopped (detects late recovery, e.g. by the v2 integrity sweep);
+    * ``seq_id`` / ``seq_len``: operation sequence on the same canary in the same run.
+    """
+    if trials.empty:
+        return trials
+    t = trials.copy()
+    for c in ("covered", "expected_observed", "eventually_alerted"):
+        t[c] = np.nan
+    t["seq_len"] = t.groupby(["condition", "rep", "canary_id"], dropna=False)["trial"].transform("count")
+    if events.empty:
+        t.loc[t.label == 1, ["covered", "expected_observed", "eventually_alerted"]] = 0
+        return t
+    ev = events.copy()
+    ev["alert_ns"] = ev.apply(_alert_time, axis=1)
+    ev["alert"] = ev["alert"].fillna(False).astype(bool)
+    has_inc = "incident_id" in ev.columns
+    for (cond, rep), g in t.groupby(["condition", "rep"]):
+        e = ev[(ev.condition == cond) & (ev.rep == rep)]
+        alerted_inc = set(e.loc[e.alert & e["incident_id"].notna(), "incident_id"]) if has_inc else set()
+        by_c = {k: v for k, v in e.groupby("canary_id")}
+        for idx, row in g.iterrows():
+            if pd.isna(row.canary_id):
+                continue
+            ec = by_c.get(row.canary_id)
+            if ec is None:
+                t.loc[idx, ["covered", "expected_observed", "eventually_alerted"]] = 0
+                continue
+            start, end = row.op_start_ns, row.op_end_ns + deadline_s * 1e9
+            win = ec[(ec.ts_ns >= start) & (ec.alert_ns <= end)]
+            cov = bool(win.alert.any()) or (has_inc and bool(win["incident_id"].isin(alerted_inc).any()))
+            exp = set(filter(None, str(row.expected_types or "").replace("nan", "").split("|")))
+            t.loc[idx, "covered"] = int(cov)
+            t.loc[idx, "expected_observed"] = int(bool(exp & set(win.event_type))) if exp else np.nan
+            t.loc[idx, "eventually_alerted"] = int(bool(ec[(ec.ts_ns >= start) & ec.alert].shape[0]))
+    return t
+
+
+def sequence_summary(t: pd.DataFrame, events: pd.DataFrame, deadline_s: float) -> dict:
+    """Sequence-level detection: one unit = all operations on one canary in one run (I6)."""
+    seq = t[(t.label == 1) & t.canary_id.notna() & (t.seq_len > 1)]
+    if seq.empty or events.empty:
+        return {"n_sequences": 0}
+    ev = events.copy()
+    ev["alert_ns"] = ev.apply(_alert_time, axis=1)
+    ev["alert"] = ev["alert"].fillna(False).astype(bool)
+    rows = []
+    for (cond, rep, cid), g in seq.groupby(["condition", "rep", "canary_id"]):
+        e = ev[(ev.condition == cond) & (ev.rep == rep) & (ev.canary_id == cid) & ev.alert]
+        start, end = g.op_start_ns.min(), g.op_end_ns.max() + deadline_s * 1e9
+        e = e[(e.ts_ns >= start) & (e.alert_ns <= end)]
+        rows.append({"detected": int(not e.empty), "alerts": len(e),
+                     "latency_ms": (e.alert_ns.min() - start) / 1e6 if not e.empty else None,
+                     "all_steps_covered": int(g.covered.fillna(0).astype(bool).all())})
+    df = pd.DataFrame(rows)
+    return {"n_sequences": int(len(df)), "sequence_recall": float(df.detected.mean()),
+            "all_steps_covered_rate": float(df.all_steps_covered.mean()),
+            "alerts_per_sequence": float(df.alerts.mean()),
+            "sequence_latency_ms": latency_stats(df.latency_ms.tolist())}
+
+
 def analyze_experiment(d: Path) -> dict:
     data = load_experiment(d)
     trials, runs, res, events = data["trials"], data["runs"], data["resources"], data["events"]
     meta = json.loads((d / "experiment_meta.json").read_text(encoding="utf-8"))
+    deadline = float(meta.get("detection_deadline_s", 5.0))
     if not trials.empty:
-        trials = reattribute(trials, events, float(meta.get("detection_deadline_s", 5.0)))
+        trials = reattribute(trials, events, deadline)
+        trials = event_and_sequence_metrics(trials, events, deadline)
         trials.to_csv(d / "trials.csv", index=False)
     out: dict[str, Any] = {"meta": {k: meta[k] for k in ("experiment", "description", "repetitions",
-                                                         "detection_deadline_s", "observer") if k in meta},
+                                                         "detection_deadline_s", "observer", "engine",
+                                                         "v2_settings") if k in meta},
                            "conditions": {}}
     names = runs["condition"].unique().tolist() if not runs.empty else []
     for cond in names:
         sel = lambda df: df[df["condition"] == cond] if not df.empty and "condition" in df else pd.DataFrame()
         out["conditions"][cond] = summarize_condition(sel(trials), sel(runs), sel(res), sel(events))
         out["conditions"][cond]["value"] = runs.loc[runs.condition == cond, "value"].iloc[0]
+        tc = sel(trials)
+        if not tc.empty and "covered" in tc:
+            pos = tc[tc.label == 1]
+            out["conditions"][cond]["event_based"] = {
+                "covered_rate": float(pos.covered.mean()) if pos.covered.notna().any() else None,
+                "expected_type_observed_rate": float(pos.expected_observed.dropna().mean())
+                if pos.expected_observed.notna().any() else None,
+                "eventually_alerted_rate": float(pos.eventually_alerted.mean()) if pos.eventually_alerted.notna().any() else None,
+            }
+            out["conditions"][cond]["sequences"] = sequence_summary(tc, sel(events), deadline)
     if not trials.empty:
         tables = d / "tables"
         tables.mkdir(exist_ok=True)
