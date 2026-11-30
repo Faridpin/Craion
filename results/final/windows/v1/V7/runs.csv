@@ -1,0 +1,11 @@
+experiment,condition,variable,value,rep,engine,seed,n_canaries,total_canary_bytes,mean_canary_bytes,generation_time_s,verify_all_time_s,monitor_startup_s,monitor_ready_after_spawn_s,n_trials,n_events,n_alerts,n_spurious_alerts,monitor_stats,monitor_cpu_seconds,monitor_returncode,monitor_startup_retries
+V7,idle_2000,n_canaries,2000,0,v1,7919,2000,15449245,7724.6225,102.1984236999997,,0.021872,0.8139701,0,0,0,0,{},0.0,0,0
+V7,idle_2000,n_canaries,2000,1,v1,8919,2000,15452272,7726.136,77.26609869999993,,0.008172,1.4862591,0,0,0,0,{},0.0,0,0
+V7,idle_2000,n_canaries,2000,2,v1,9919,2000,15453637,7726.8185,88.2357047000005,,0.012564,1.0518586,0,0,0,0,{},0.046875,0,0
+V7,idle_2000,n_canaries,2000,3,v1,10919,2000,15452577,7726.2885,852.5336339000005,,0.005687,0.4799769,0,0,0,0,{},0.015625,0,0
+V7,idle_2000,n_canaries,2000,4,v1,11919,2000,15453944,7726.972,149.6181235999993,,0.031129,1.7467724,0,0,0,0,{},0.015625,0,0
+V7,load_8KB_30ops_s,load,"300 appends @30/s, 8KB",0,v1,7919,300,2317779,7725.93,25.81898419999925,,0.026974,1.3841969,300,300,300,0,"{""raw:modified"": 300, ""type:modified"": 300, ""alerts"": 300}",3.8125,0,0
+V7,load_8KB_30ops_s,load,"300 appends @30/s, 8KB",1,v1,8919,300,2317928,7726.426666666666,21.30813449999914,,0.012083,1.4133609,300,300,300,0,"{""raw:modified"": 300, ""type:modified"": 300, ""alerts"": 300}",5.9375,0,0
+V7,load_8KB_30ops_s,load,"300 appends @30/s, 8KB",2,v1,9919,300,2318436,7728.12,21.637689000001046,,0.022872,1.2994925,300,300,300,0,"{""raw:modified"": 300, ""type:modified"": 300, ""alerts"": 300}",8.78125,0,0
+V7,load_8KB_30ops_s,load,"300 appends @30/s, 8KB",3,v1,10919,300,2317591,7725.303333333333,29.327529700000014,,0.003286,0.3942955,300,300,300,0,"{""raw:modified"": 300, ""type:modified"": 300, ""alerts"": 300}",7.984375,0,0
+V7,load_8KB_30ops_s,load,"300 appends @30/s, 8KB",4,v1,11919,300,2318075,7726.916666666667,17.410517499998605,,0.025846,1.4142741,300,300,300,0,"{""raw:modified"": 300, ""type:modified"": 300, ""alerts"": 300}",6.125,0,0

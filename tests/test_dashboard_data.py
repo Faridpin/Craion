@@ -24,7 +24,10 @@ def test_data_layer_with_live_v2_log(cfg):
     rec = list(reg)[0]
     with open(rec.path(reg.research_dir), "ab") as fh:
         fh.write(b"x")
-    time.sleep(1.0)
+    # wait for the alert instead of a fixed delay: Windows delivers events up to ~1.5 s late
+    end = time.monotonic() + 8
+    while time.monotonic() < end and dd.alerts(dd.events_log(cfg.logging.events_path)[0]).empty:
+        time.sleep(0.1)
     ev, st = dd.events_log(cfg.logging.events_path)
     assert dd.monitor_state(st).state == "running"
     mon.stop()

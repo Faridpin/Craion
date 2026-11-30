@@ -1,0 +1,6 @@
+experiment,condition,variable,value,rep,engine,seed,n_canaries,total_canary_bytes,mean_canary_bytes,generation_time_s,verify_all_time_s,monitor_startup_s,monitor_ready_after_spawn_s,n_trials,n_events,n_alerts,n_spurious_alerts,monitor_stats,monitor_cpu_seconds,monitor_returncode,monitor_startup_retries
+V6,offline_tamper,phase,changes while monitor stopped,0,v1,7919,20,600427,30021.35,3.54517499999929,,0.008161,1.6358859,20,0,0,0,{},0.0,0,0
+V6,offline_tamper,phase,changes while monitor stopped,1,v1,8919,20,602282,30114.1,2.966624299999239,,0.020139,1.5537255,20,0,0,0,{},0.015625,0,0
+V6,offline_tamper,phase,changes while monitor stopped,2,v1,9919,20,599477,29973.85,3.0148386000000755,,0.018733,1.4427324,20,0,0,0,{},0.0,0,0
+V6,offline_tamper,phase,changes while monitor stopped,3,v1,10919,20,600091,30004.55,7.021447699999044,,0.01787,1.3360994,20,0,0,0,{},0.0,0,0
+V6,offline_tamper,phase,changes while monitor stopped,4,v1,11919,20,602238,30111.9,2.8972386000004917,,0.015059,1.1251758,20,0,0,0,{},0.015625,0,0

@@ -1,0 +1,9 @@
+condition,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+move_then_append,append,80,1,0.025,0.025,,0.025,0.025,0.0,-13.7849,-11.738660000000001,deleted
+move_then_append,move,80,1,0.9125,0.9125,,0.975,0.975,0.0,1116.916,2299.545439999998,deleted
+move_then_delete,delete,80,1,0.0625,0.0625,,0.0625,0.0625,0.0625,0.0,0.0,deleted
+move_then_delete,move,80,1,0.9125,0.9125,,0.9375,0.9375,0.0,1061.7278999999999,1932.1831999999981,deleted
+rename_then_append,append,80,1,0.175,0.175,,0.175,0.175,0.0,0.0,26.08242999999998,renamed
+rename_then_append,rename,80,1,0.7375,0.7375,,0.825,0.825,0.825,1085.5078,3968.0146099999997,renamed
+rename_then_delete,delete,80,1,0.0875,0.0875,,0.0875,0.0875,0.0,0.0,0.0,renamed
+rename_then_delete,rename,80,1,0.85,0.85,,0.9125,0.9125,0.9125,1042.9862,2177.9432649999985,renamed
