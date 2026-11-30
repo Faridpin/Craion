@@ -1,0 +1,9 @@
+condition,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+size_32MB,append,15,1,1.0,1.0,,1.0,1.0,1.0,27.780962,33.02281669999999,modified
+size_32MB,delete,15,1,1.0,1.0,,1.0,1.0,1.0,-6.95082,-3.480384200000006,deleted
+size_32MB,overwrite_prefix,15,1,1.0,1.0,,1.0,1.0,1.0,27.215073,33.098281099999994,modified
+size_32MB,replace_atomic,15,1,1.0,1.0,,1.0,1.0,1.0,0.606695,0.8435326999999997,replaced
+size_4MB,append,15,1,1.0,1.0,,1.0,1.0,1.0,4.511196,5.4320307,modified
+size_4MB,delete,15,1,1.0,1.0,,1.0,1.0,1.0,-0.7669760000000001,-0.21127110000000063,deleted
+size_4MB,overwrite_prefix,15,1,1.0,1.0,,1.0,1.0,1.0,4.200824,6.066486399999999,modified
+size_4MB,replace_atomic,15,1,1.0,1.0,,1.0,1.0,1.0,0.547061,0.8133500999999999,replaced

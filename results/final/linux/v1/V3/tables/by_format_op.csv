@@ -1,0 +1,9 @@
+file_format,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+docx,append,80,1,0.0,0.0,,0.0,0.0,0.0,,,
+docx,delete,80,1,0.0,0.0,,0.0,0.0,0.0,,,
+docx,move,80,1,1.0,1.0,,1.0,1.0,1.0,0.866552,1.16897145,moved
+docx,rename,80,1,1.0,1.0,,1.0,1.0,1.0,0.8791065,1.7401784499999986,renamed
+txt,append,80,1,0.0,0.0,,0.0,0.0,0.0,,,
+txt,delete,80,1,0.0,0.0,,0.0,0.0,0.0,,,
+txt,move,80,1,1.0,1.0,,1.0,1.0,1.0,0.8580625,1.516773049999999,moved
+txt,rename,80,1,1.0,1.0,,1.0,1.0,1.0,0.864608,1.2119054999999996,renamed

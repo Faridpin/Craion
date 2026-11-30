@@ -1,0 +1,2 @@
+condition,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+load_8KB_30ops_s,append,1500,1,1.0,1.0,,2.0,2.0,1.0,0.58884,0.7987608500000001,closed_write; modified

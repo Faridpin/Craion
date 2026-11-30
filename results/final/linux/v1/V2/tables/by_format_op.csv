@@ -1,0 +1,64 @@
+file_format,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+docx,append,5,1,1.0,1.0,,2.0,2.0,1.0,0.842761,1.3972752,closed_write; modified
+docx,attr_toggle,10,0,1.0,,1.0,1.0,1.0,,,,modified
+docx,copy_out,10,0,0.0,,0.0,0.0,0.0,,,,
+docx,delete,5,1,1.0,1.0,,1.0,1.0,1.0,0.18061100000000002,0.38862339999999995,deleted
+docx,delete_recreate,5,1,1.0,1.0,,4.0,4.0,1.0,-0.10580300000000001,-0.026459600000000007,closed_write; deleted; modified; replaced
+docx,move,5,1,1.0,1.0,,1.0,1.0,1.0,1.417478,2.294421,moved
+docx,open_rw_no_write,10,0,1.0,,1.0,1.0,1.0,,,,closed_write
+docx,overwrite_prefix,5,1,1.0,1.0,,2.0,2.0,1.0,0.699512,0.9841341999999998,closed_write; modified
+docx,read_full,10,0,0.0,,0.0,0.0,0.0,,,,
+docx,rename,5,1,1.0,1.0,,1.0,1.0,1.0,0.952233,360.77009839999994,renamed
+docx,replace_atomic,5,1,1.0,1.0,,1.0,1.0,1.0,0.46287100000000003,0.6380028,replaced
+docx,save_identical,10,0,1.0,,1.0,1.0,1.0,,,,replaced
+docx,stat_only,10,0,0.0,,0.0,0.0,0.0,,,,
+docx,touch_mtime,10,0,1.0,,1.0,1.0,1.0,,,,modified
+docx,truncate,5,1,1.0,1.0,,2.0,2.0,1.0,0.536211,0.7057401999999999,closed_write; modified
+pdf,append,5,1,1.0,1.0,,2.0,2.0,1.0,0.7171960000000001,0.7374510000000001,closed_write; modified
+pdf,attr_toggle,10,0,1.0,,1.0,1.0,1.0,,,,modified
+pdf,copy_out,10,0,0.0,,0.0,0.0,0.0,,,,
+pdf,delete,5,1,1.0,1.0,,1.0,1.0,1.0,0.285705,0.5833611999999999,deleted
+pdf,delete_recreate,5,1,1.0,1.0,,4.0,4.0,1.0,-0.12803399999999998,0.42401779999999994,closed_write; deleted; modified; replaced
+pdf,move,5,1,1.0,1.0,,1.0,1.0,1.0,0.860257,1.6566579999999997,moved
+pdf,open_rw_no_write,10,0,1.0,,1.0,1.0,1.0,,,,closed_write
+pdf,overwrite_prefix,5,1,1.0,1.0,,2.0,2.0,1.0,1.184331,320.8024717999999,closed_write; modified
+pdf,read_full,10,0,0.0,,0.0,0.0,0.0,,,,
+pdf,rename,5,1,1.0,1.0,,1.0,1.0,1.0,0.858272,0.8732496,renamed
+pdf,replace_atomic,5,1,1.0,1.0,,1.0,1.0,1.0,0.431223,400.81981819999993,replaced
+pdf,save_identical,10,0,1.0,,1.0,1.0,1.0,,,,replaced
+pdf,stat_only,10,0,0.0,,0.0,0.0,0.0,,,,
+pdf,touch_mtime,10,0,1.0,,1.0,1.0,1.0,,,,modified
+pdf,truncate,5,1,1.0,1.0,,2.0,2.0,1.0,0.635404,0.7647132000000001,closed_write; modified
+txt,append,5,1,1.0,1.0,,2.0,2.0,1.0,0.857909,1.0442722,closed_write; modified
+txt,attr_toggle,10,0,1.0,,1.0,1.1,1.1,,,,modified
+txt,copy_out,10,0,0.0,,0.0,0.0,0.0,,,,
+txt,decoy_create,15,0,0.0,,0.0,0.0,0.0,,,,
+txt,decoy_delete,15,0,0.0,,0.0,0.0,0.0,,,,
+txt,decoy_modify,15,0,0.0,,0.0,0.0,0.0,,,,
+txt,delete,5,1,1.0,1.0,,1.0,1.0,1.0,0.04732,0.2347736,deleted
+txt,delete_recreate,5,1,1.0,1.0,,4.0,4.0,1.0,-0.18087499999999998,-0.046215200000000005,closed_write; deleted; modified; replaced
+txt,move,5,1,1.0,1.0,,1.0,1.0,1.0,0.922662,1.830601,moved
+txt,open_rw_no_write,10,0,1.0,,1.0,1.0,1.0,,,,closed_write
+txt,overwrite_prefix,5,1,1.0,1.0,,2.0,2.0,1.0,0.7036899999999999,2.1202384,closed_write; modified
+txt,read_full,10,0,0.0,,0.0,0.0,0.0,,,,
+txt,rename,5,1,1.0,1.0,,1.0,1.0,1.0,0.755431,0.8571278,renamed
+txt,replace_atomic,5,1,1.0,1.0,,1.0,1.0,1.0,-0.101846,0.27395319999999995,replaced
+txt,save_identical,10,0,1.0,,1.0,1.0,1.0,,,,replaced
+txt,stat_only,10,0,0.0,,0.0,0.0,0.0,,,,
+txt,touch_mtime,10,0,1.0,,1.0,1.0,1.0,,,,modified
+txt,truncate,5,1,1.0,1.0,,2.0,2.0,1.0,0.5706319999999999,0.6002058,closed_write; modified
+xlsx,append,5,1,1.0,1.0,,2.0,2.0,1.0,0.888835,1.7335146,closed_write; modified
+xlsx,attr_toggle,10,0,1.0,,1.0,1.0,1.0,,,,modified
+xlsx,copy_out,10,0,0.0,,0.0,0.0,0.0,,,,
+xlsx,delete,5,1,1.0,1.0,,1.0,1.0,1.0,0.145512,0.24241300000000002,deleted
+xlsx,delete_recreate,5,1,1.0,1.0,,4.0,4.0,1.0,-0.15751,-0.0682482,closed_write; deleted; modified; replaced
+xlsx,move,5,1,1.0,1.0,,1.0,1.0,1.0,0.820282,0.9888714000000001,moved
+xlsx,open_rw_no_write,10,0,1.0,,1.0,1.0,1.0,,,,closed_write
+xlsx,overwrite_prefix,5,1,1.0,1.0,,2.0,2.0,1.0,0.7462880000000001,1.5518655999999997,closed_write; modified
+xlsx,read_full,10,0,0.0,,0.0,0.0,0.0,,,,
+xlsx,rename,5,1,1.0,1.0,,1.0,1.0,1.0,0.883403,1.8260901999999999,renamed
+xlsx,replace_atomic,5,1,1.0,1.0,,1.0,1.0,1.0,0.321446,0.8678882,replaced
+xlsx,save_identical,10,0,1.0,,1.0,1.0,1.0,,,,replaced
+xlsx,stat_only,10,0,0.0,,0.0,0.0,0.0,,,,
+xlsx,touch_mtime,10,0,1.0,,1.0,1.0,1.0,,,,modified
+xlsx,truncate,5,1,1.0,1.0,,2.0,2.0,1.0,0.5219320000000001,0.5505828,closed_write; modified

@@ -1,0 +1,19 @@
+condition,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+benign_workload_32KB_memo,append,20,1,1.0,1.0,,1.0,1.0,1.0,0.8613774999999999,1.2282467000000001,modified
+benign_workload_32KB_memo,attr_toggle,40,0,0.0,,0.0,0.0,1.025,,,,modified
+benign_workload_32KB_memo,copy_out,40,0,0.0,,0.0,0.0,0.0,,,,
+benign_workload_32KB_memo,decoy_create,15,0,0.0,,0.0,0.0,0.0,,,,
+benign_workload_32KB_memo,decoy_delete,15,0,0.0,,0.0,0.0,0.0,,,,
+benign_workload_32KB_memo,decoy_modify,15,0,0.0,,0.0,0.0,0.0,,,,
+benign_workload_32KB_memo,delete,20,1,1.0,1.0,,1.0,1.0,1.0,0.172683,0.4021961500000002,deleted
+benign_workload_32KB_memo,delete_recreate,20,1,1.0,1.0,,1.0,3.05,1.0,-0.1398345,0.26001180000000024,closed_write; deleted; modified; replaced
+benign_workload_32KB_memo,move,20,1,1.0,1.0,,1.0,1.0,1.0,0.7109965,1.2379851500000005,moved
+benign_workload_32KB_memo,open_rw_no_write,40,0,0.0,,0.0,0.0,1.0,,,,closed_write
+benign_workload_32KB_memo,overwrite_prefix,20,1,1.0,1.0,,1.0,1.0,1.0,0.8945055,1.0744601,modified
+benign_workload_32KB_memo,read_full,40,0,0.0,,0.0,0.0,0.0,,,,
+benign_workload_32KB_memo,rename,20,1,1.0,1.0,,1.0,1.0,1.0,0.7122675,1.1371772500000001,renamed
+benign_workload_32KB_memo,replace_atomic,20,1,1.0,1.0,,1.0,1.0,1.0,0.5620320000000001,2.1943486000000005,replaced
+benign_workload_32KB_memo,save_identical,40,0,0.0,,0.0,0.0,1.0,,,,replaced
+benign_workload_32KB_memo,stat_only,40,0,0.0,,0.0,0.0,0.0,,,,
+benign_workload_32KB_memo,touch_mtime,40,0,0.0,,0.0,0.0,1.0,,,,modified
+benign_workload_32KB_memo,truncate,20,1,1.0,1.0,,1.0,1.0,1.0,0.7347135,1.0864491500000004,modified

@@ -1,0 +1,3 @@
+file_format,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+docx,320,1,0.5,0.5,,0.5,0.5,0.5,0.8720705,1.3487042999999992,moved; renamed
+txt,320,1,0.5,0.5,,0.5,0.5,0.5,0.861991,1.339060549999999,moved; renamed

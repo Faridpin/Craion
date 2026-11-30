@@ -1,0 +1,5 @@
+file_format,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+pdf,read_full,25,0,0.0,,0.0,0.0,0.0,,,,
+pdf,rename,25,1,1.0,1.0,,1.0,1.0,0.0,95.611638,106.73402159999999,missing
+txt,append,25,1,1.0,1.0,,1.0,1.0,0.0,96.719895,108.04439040000001,integrity
+txt,delete,25,1,1.0,1.0,,1.0,1.0,0.0,96.356391,107.9909236,missing

@@ -1,0 +1,4 @@
+condition,op,n,label,alert_rate,recall,fpr,mean_alerts,mean_events,type_correct_rate,latency_median_ms,latency_p95_ms,observed_types
+burst_1000,append,5000,1,1.0,1.0,,2.0,2.0,1.0,82.0858865,261.0075695500002,closed_write; modified
+burst_250,append,1250,1,1.0,1.0,,2.0,2.0,1.0,34.924381499999996,87.23406359999998,closed_write; modified
+burst_rename_200,rename,1000,1,1.0,1.0,,1.0,1.0,1.0,2.873805,13.708663149999992,renamed
