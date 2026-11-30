@@ -69,7 +69,7 @@ def _res_rows(conds: dict, phase: str) -> list[list[Any]]:
     return rows
 
 
-def build_report(results_root: Path, out_path: Path | None = None) -> Path:
+def build_report(results_root: Path, out_path: Path | None = None, findings: Path | None = None) -> Path:
     summary = analyze_all(results_root)
     reports_dir = (out_path.parent if out_path else PROJECT_ROOT / "reports")
     out_path = out_path or reports_dir / "baseline_report.md"
@@ -160,11 +160,13 @@ def build_report(results_root: Path, out_path: Path | None = None) -> Path:
         for name in sorted(n for n in figs if n.startswith(exp_id + "_")):
             md.append(fig(name, fn))
 
-    findings = PROJECT_ROOT / "docs" / "baseline_findings.md"
+    files = [findings] if findings else [PROJECT_ROOT / "docs" / "baseline_findings.md",
+                                         PROJECT_ROOT / "docs" / "platform_findings.md"]
     md.append("## 3. Analysis, weaknesses, limitations and proposed improvements\n")
-    if findings.is_file():
-        md.append(findings.read_text(encoding="utf-8"))
-    else:
+    present = [f for f in files if f.is_file()]
+    for f in present:
+        md.append(f.read_text(encoding="utf-8"))
+    if not present:
         md.append("_Not yet written: see docs/baseline_findings.md._\n")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(md), encoding="utf-8")

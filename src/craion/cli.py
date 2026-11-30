@@ -143,8 +143,22 @@ def _cmd_report(cfg, a) -> int:
     from craion.reporting.report import build_report
 
     root = Path(a.results).resolve() if a.results else cfg.experiments.output_directory
-    path = build_report(root, Path(a.out).resolve() if a.out else None)
+    path = build_report(root, Path(a.out).resolve() if a.out else None,
+                        findings=Path(a.findings).resolve() if a.findings else None)
     print(f"Report written to {path}")
+    return 0
+
+
+def _cmd_compare(cfg, a) -> int:
+    from craion.reporting.compare import build_comparison
+
+    if len(a.results) != len(a.names):
+        print("error: --results and --names need the same number of entries", file=sys.stderr)
+        return 2
+    roots = {n: Path(r).resolve() for n, r in zip(a.names, a.results)}
+    notes = Path(a.notes).read_text(encoding="utf-8") if a.notes else ""
+    path = build_comparison(roots, Path(a.out).resolve(), notes)
+    print(f"Comparison written to {path}")
     return 0
 
 
@@ -206,7 +220,15 @@ def build_parser() -> argparse.ArgumentParser:
     r = sub.add_parser("report", help="generate figures and the Markdown report")
     r.add_argument("--results")
     r.add_argument("--out")
+    r.add_argument("--findings", help="Markdown file with the researcher's interpretation to append")
     r.set_defaults(func=_cmd_report)
+
+    c = sub.add_parser("compare", help="compare result sets from different platforms")
+    c.add_argument("--results", nargs="+", required=True)
+    c.add_argument("--names", nargs="+", required=True)
+    c.add_argument("--out", required=True)
+    c.add_argument("--notes", help="Markdown file appended to the comparison")
+    c.set_defaults(func=_cmd_compare)
 
     sub.add_parser("sysinfo", help="print software/hardware information").set_defaults(func=_cmd_sysinfo)
     return p
